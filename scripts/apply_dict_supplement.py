@@ -149,9 +149,19 @@ def main() -> int:
     parser.add_argument("--input", type=Path, required=True, help="Base .dict CBOR file")
     parser.add_argument("--supplement", type=Path, required=True, help="Curated supplement JSON file")
     parser.add_argument("--output", type=Path, required=True, help="Output .dict CBOR file")
+    parser.add_argument(
+        "--expected-input-sha256",
+        help="Optional expected SHA-256 hex digest of --input (abort if mismatched)",
+    )
     args = parser.parse_args()
 
     base_bytes = args.input.read_bytes()
+    if args.expected_input_sha256:
+        actual_sha256 = hashlib.sha256(base_bytes).hexdigest()
+        if actual_sha256.lower() != args.expected_input_sha256.lower():
+            raise SystemExit(
+                f"ERROR: input SHA-256 mismatch: expected {args.expected_input_sha256}, got {actual_sha256}"
+            )
     supplement_entries = load_supplement_entries(args.supplement)
     encoded, stats = rebuild_dict(base_bytes, supplement_entries)
 

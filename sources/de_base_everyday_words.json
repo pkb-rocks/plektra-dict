@@ -2,298 +2,1485 @@
   "target": "de_base.dict",
   "locale": "de-DE",
   "baseSha256": "8c1463df544915197822d41ff2ec3ca498d9ac43c25dddfe81d6a16540166307",
-  "license": "Curated everyday German vocabulary supplement (standard German orthography; individual vocabulary words are non-copyrightable linguistic facts). Gap analysis compared against legacy 50k conversational German frequency list in pkb-rocks/plektra (dict_backup/de_base.json); frequencies are manually calibrated to the existing de_base.dict scale (73..216).",
+  "source": "Selected from dict_backup/de_base.json in pkb-rocks/plektra (50,000-entry German subtitle frequency list; exact upstream origin and licence undocumented in the repository, see app/src/main/assets/common/third_party_notices.md), plus 8 conservative everyday calendar/time words without a rank in that list.",
+  "license": "Curated everyday German vocabulary in standard contemporary German orthography; individual vocabulary words are non-copyrightable linguistic facts. Frequencies are derived from dict_backup/de_base.json rank via the v1 de_base.dict rank-to-frequency curve (median frequency per v1 rank band, capped at 160, with collision caps below existing higher-priority entries Horst=112 and musst=82), and conservatively assigned (82..86) where no backup rank exists.",
+  "frequencyCurve": {
+    "method": "v1 de_base.dict rank-band median (capped at 160; collision caps: hörst<=110, müsst<=80; unranked words conservative 82..86)",
+    "bands": [
+      {
+        "rankMin": 1,
+        "rankMax": 50,
+        "v1MedianFrequency": 188
+      },
+      {
+        "rankMin": 51,
+        "rankMax": 125,
+        "v1MedianFrequency": 166
+      },
+      {
+        "rankMin": 126,
+        "rankMax": 200,
+        "v1MedianFrequency": 157
+      },
+      {
+        "rankMin": 201,
+        "rankMax": 300,
+        "v1MedianFrequency": 151
+      },
+      {
+        "rankMin": 301,
+        "rankMax": 450,
+        "v1MedianFrequency": 146
+      },
+      {
+        "rankMin": 451,
+        "rankMax": 650,
+        "v1MedianFrequency": 141
+      },
+      {
+        "rankMin": 651,
+        "rankMax": 900,
+        "v1MedianFrequency": 137
+      },
+      {
+        "rankMin": 901,
+        "rankMax": 1250,
+        "v1MedianFrequency": 133
+      },
+      {
+        "rankMin": 1251,
+        "rankMax": 1750,
+        "v1MedianFrequency": 128
+      },
+      {
+        "rankMin": 1751,
+        "rankMax": 2500,
+        "v1MedianFrequency": 123
+      },
+      {
+        "rankMin": 2501,
+        "rankMax": 3500,
+        "v1MedianFrequency": 118
+      },
+      {
+        "rankMin": 3501,
+        "rankMax": 5000,
+        "v1MedianFrequency": 114
+      },
+      {
+        "rankMin": 5001,
+        "rankMax": 7000,
+        "v1MedianFrequency": 109
+      },
+      {
+        "rankMin": 7001,
+        "rankMax": 10000,
+        "v1MedianFrequency": 103
+      },
+      {
+        "rankMin": 10001,
+        "rankMax": 15000,
+        "v1MedianFrequency": 97
+      },
+      {
+        "rankMin": 15001,
+        "rankMax": 22000,
+        "v1MedianFrequency": 90
+      },
+      {
+        "rankMin": 22001,
+        "rankMax": 32000,
+        "v1MedianFrequency": 84
+      },
+      {
+        "rankMin": 32001,
+        "rankMax": 50000,
+        "v1MedianFrequency": 77
+      }
+    ]
+  },
   "criteria": [
-    "Absent (exact case-insensitive spelling including umlauts/ß) from v1 de_base.dict (50,000 entries).",
-    "Standard contemporary German orthography (Amtliche Rechtschreibung; nouns capitalized, other word classes lowercase, no pre-1996 spellings like 'daß'/'muß').",
-    "Letters only; no proper names, English/foreign filler, OCR artifacts, interjections, or profanity.",
-    "Bounded to five everyday categories underrepresented in the news/encyclopedia v1 corpus: time/calendar/place words (including vorgestern and übermorgen), greetings/politeness/particles, lowercase ä/ö/ü-initial words, fundamental everyday nouns/adjectives, and common 2nd-person/conversational verb forms.",
-    "Frequencies calibrated within 80..110 (existing de_base.dict range 73..216, median 85, p75 97, p90 111) so added words are reliably recognized and suggested without displacing higher-frequency core words."
+    "Absent (exact case-insensitive spelling including umlauts/ß) from v1 de_base.dict (50,000 entries, which suffered from a lowercase initial-umlaut filter defect leaving only 11 lowercase ä/ö/ü-initial words).",
+    "Standard contemporary German orthography (Amtliche Rechtschreibung; nouns capitalized, other word classes lowercase; excludes pre-1996 spellings like 'daß'/'muß' and multi-word colloquial forms like 'naja' -> 'na ja').",
+    "Letters only; excludes proper names, English/foreign filler, OCR artifacts, hesitation/sound-effect fillers ('äh', 'ähm', 'uh', 'hä', 'chffffff'), and profanity. Standard German greetings and discourse particles/interjections ('hallo', 'tschüss', 'tja', 'jawohl') are retained.",
+    "Bounded to five everyday categories underrepresented in the v1 corpus: time/calendar/place words (including vorgestern and übermorgen), greetings/politeness/particles, lowercase ä/ö/ü-initial words, fundamental everyday nouns/adjectives, and common 2nd-person/conversational verb forms.",
+    "Frequencies mapped from dict_backup/de_base.json rank onto the v1 de_base.dict rank-to-frequency curve (median per v1 rank band, capped at 160; unranked additions conservative 82..86), with collision verification against existing normalized buckets."
   ],
   "categories": {
     "time_calendar_place": [
-      {"word": "Abend", "frequency": 110},
-      {"word": "überall", "frequency": 108},
-      {"word": "Minute", "frequency": 106},
-      {"word": "öfter", "frequency": 96},
-      {"word": "vorhin", "frequency": 92},
-      {"word": "drinnen", "frequency": 92},
-      {"word": "Vormittag", "frequency": 90},
-      {"word": "drüben", "frequency": 90},
-      {"word": "neulich", "frequency": 88},
-      {"word": "üblicherweise", "frequency": 88},
-      {"word": "rüber", "frequency": 88},
-      {"word": "vorgestern", "frequency": 86},
-      {"word": "übermorgen", "frequency": 86},
-      {"word": "öfters", "frequency": 86},
-      {"word": "Werktag", "frequency": 86},
-      {"word": "Arbeitstag", "frequency": 86},
-      {"word": "Überstunden", "frequency": 86},
-      {"word": "rauf", "frequency": 86},
-      {"word": "letztens", "frequency": 84},
-      {"word": "Viertelstunde", "frequency": 84},
-      {"word": "morgige", "frequency": 84},
-      {"word": "morgigen", "frequency": 84},
-      {"word": "gestrige", "frequency": 84},
-      {"word": "gestrigen", "frequency": 84},
-      {"word": "übernächste", "frequency": 84},
-      {"word": "übernächsten", "frequency": 84},
-      {"word": "übernächster", "frequency": 84},
-      {"word": "übernächstes", "frequency": 84},
-      {"word": "vorletztes", "frequency": 82},
-      {"word": "minütlich", "frequency": 82},
-      {"word": "sekündlich", "frequency": 82}
+      {
+        "word": "Abend",
+        "frequency": 151,
+        "backupRank": 254
+      },
+      {
+        "word": "überall",
+        "frequency": 137,
+        "backupRank": 675
+      },
+      {
+        "word": "drüben",
+        "frequency": 137,
+        "backupRank": 774
+      },
+      {
+        "word": "rüber",
+        "frequency": 133,
+        "backupRank": 1059
+      },
+      {
+        "word": "Minute",
+        "frequency": 133,
+        "backupRank": 1070
+      },
+      {
+        "word": "drinnen",
+        "frequency": 128,
+        "backupRank": 1417
+      },
+      {
+        "word": "vorhin",
+        "frequency": 128,
+        "backupRank": 1690
+      },
+      {
+        "word": "rauf",
+        "frequency": 123,
+        "backupRank": 1833
+      },
+      {
+        "word": "neulich",
+        "frequency": 123,
+        "backupRank": 1999
+      },
+      {
+        "word": "öfter",
+        "frequency": 118,
+        "backupRank": 2521
+      },
+      {
+        "word": "übermorgen",
+        "frequency": 109,
+        "backupRank": 5792
+      },
+      {
+        "word": "Überstunden",
+        "frequency": 103,
+        "backupRank": 7538
+      },
+      {
+        "word": "letztens",
+        "frequency": 103,
+        "backupRank": 7829
+      },
+      {
+        "word": "vorgestern",
+        "frequency": 103,
+        "backupRank": 8579
+      },
+      {
+        "word": "öfters",
+        "frequency": 97,
+        "backupRank": 10489
+      },
+      {
+        "word": "Vormittag",
+        "frequency": 97,
+        "backupRank": 10823
+      },
+      {
+        "word": "Viertelstunde",
+        "frequency": 97,
+        "backupRank": 14437
+      },
+      {
+        "word": "Arbeitstag",
+        "frequency": 97,
+        "backupRank": 14756
+      },
+      {
+        "word": "gestrigen",
+        "frequency": 90,
+        "backupRank": 16448
+      },
+      {
+        "word": "üblicherweise",
+        "frequency": 90,
+        "backupRank": 16481
+      },
+      {
+        "word": "morgigen",
+        "frequency": 90,
+        "backupRank": 17709
+      },
+      {
+        "word": "Werktag",
+        "frequency": 86,
+        "backupRank": null
+      },
+      {
+        "word": "morgige",
+        "frequency": 84,
+        "backupRank": 22514
+      },
+      {
+        "word": "gestrige",
+        "frequency": 84,
+        "backupRank": 31260
+      },
+      {
+        "word": "übernächste",
+        "frequency": 84,
+        "backupRank": null
+      },
+      {
+        "word": "übernächsten",
+        "frequency": 84,
+        "backupRank": null
+      },
+      {
+        "word": "übernächster",
+        "frequency": 84,
+        "backupRank": null
+      },
+      {
+        "word": "übernächstes",
+        "frequency": 84,
+        "backupRank": null
+      },
+      {
+        "word": "minütlich",
+        "frequency": 82,
+        "backupRank": null
+      },
+      {
+        "word": "sekündlich",
+        "frequency": 82,
+        "backupRank": null
+      },
+      {
+        "word": "vorletztes",
+        "frequency": 82,
+        "backupRank": null
+      }
     ],
     "greetings_politeness_particles": [
-      {"word": "danke", "frequency": 108},
-      {"word": "überhaupt", "frequency": 108},
-      {"word": "hallo", "frequency": 106},
-      {"word": "übrigens", "frequency": 104},
-      {"word": "hoffentlich", "frequency": 98},
-      {"word": "irgendwas", "frequency": 96},
-      {"word": "tschüss", "frequency": 96},
-      {"word": "okay", "frequency": 96},
-      {"word": "entschuldige", "frequency": 94},
-      {"word": "Bescheid", "frequency": 94},
-      {"word": "Glückwunsch", "frequency": 92},
-      {"word": "herzlichen", "frequency": 92},
-      {"word": "Verzeihung", "frequency": 90},
-      {"word": "irgendjemand", "frequency": 88},
-      {"word": "tja", "frequency": 86},
-      {"word": "naja", "frequency": 86},
-      {"word": "jawohl", "frequency": 84}
+      {
+        "word": "danke",
+        "frequency": 160,
+        "backupRank": 98
+      },
+      {
+        "word": "okay",
+        "frequency": 160,
+        "backupRank": 118
+      },
+      {
+        "word": "hallo",
+        "frequency": 157,
+        "backupRank": 164
+      },
+      {
+        "word": "überhaupt",
+        "frequency": 141,
+        "backupRank": 458
+      },
+      {
+        "word": "irgendwas",
+        "frequency": 141,
+        "backupRank": 612
+      },
+      {
+        "word": "tja",
+        "frequency": 137,
+        "backupRank": 671
+      },
+      {
+        "word": "entschuldige",
+        "frequency": 137,
+        "backupRank": 710
+      },
+      {
+        "word": "Verzeihung",
+        "frequency": 137,
+        "backupRank": 880
+      },
+      {
+        "word": "Bescheid",
+        "frequency": 133,
+        "backupRank": 989
+      },
+      {
+        "word": "hoffentlich",
+        "frequency": 133,
+        "backupRank": 1040
+      },
+      {
+        "word": "tschüss",
+        "frequency": 133,
+        "backupRank": 1060
+      },
+      {
+        "word": "übrigens",
+        "frequency": 128,
+        "backupRank": 1264
+      },
+      {
+        "word": "Glückwunsch",
+        "frequency": 128,
+        "backupRank": 1377
+      },
+      {
+        "word": "jawohl",
+        "frequency": 128,
+        "backupRank": 1397
+      },
+      {
+        "word": "irgendjemand",
+        "frequency": 123,
+        "backupRank": 1929
+      },
+      {
+        "word": "herzlichen",
+        "frequency": 123,
+        "backupRank": 2141
+      }
     ],
     "umlaut_initial_everyday": [
-      {"word": "ändern", "frequency": 106},
-      {"word": "öffnen", "frequency": 105},
-      {"word": "ähnlich", "frequency": 105},
-      {"word": "öffentlich", "frequency": 105},
-      {"word": "älter", "frequency": 104},
-      {"word": "übrig", "frequency": 98},
-      {"word": "übernehmen", "frequency": 98},
-      {"word": "überzeugt", "frequency": 98},
-      {"word": "überprüfen", "frequency": 96},
-      {"word": "überlegen", "frequency": 96},
-      {"word": "überrascht", "frequency": 96},
-      {"word": "öffentliche", "frequency": 96},
-      {"word": "öffentlichen", "frequency": 96},
-      {"word": "Ärger", "frequency": 96},
-      {"word": "überleben", "frequency": 95},
-      {"word": "üblich", "frequency": 95},
-      {"word": "ältere", "frequency": 95},
-      {"word": "älteren", "frequency": 95},
-      {"word": "ähnliche", "frequency": 94},
-      {"word": "übrigen", "frequency": 94},
-      {"word": "ändert", "frequency": 94},
-      {"word": "öffnet", "frequency": 94},
-      {"word": "äußerst", "frequency": 94},
-      {"word": "üben", "frequency": 94},
-      {"word": "überzeugen", "frequency": 94},
-      {"word": "überlegt", "frequency": 94},
-      {"word": "überprüft", "frequency": 94},
-      {"word": "übernimmt", "frequency": 94},
-      {"word": "übernommen", "frequency": 94},
-      {"word": "älteste", "frequency": 92},
-      {"word": "ältesten", "frequency": 92},
-      {"word": "ähnliches", "frequency": 92},
-      {"word": "übliche", "frequency": 92},
-      {"word": "üblichen", "frequency": 92},
-      {"word": "ärgern", "frequency": 92},
-      {"word": "überlebt", "frequency": 92},
-      {"word": "übersetzen", "frequency": 92},
-      {"word": "übersetzt", "frequency": 92},
-      {"word": "überlassen", "frequency": 92},
-      {"word": "übergeben", "frequency": 92},
-      {"word": "überraschend", "frequency": 92},
-      {"word": "übersehen", "frequency": 92},
-      {"word": "übertragen", "frequency": 92},
-      {"word": "übertrieben", "frequency": 92},
-      {"word": "öffne", "frequency": 90},
-      {"word": "überzeugend", "frequency": 90},
-      {"word": "überlege", "frequency": 90},
-      {"word": "übernehme", "frequency": 90},
-      {"word": "übernahm", "frequency": 90},
-      {"word": "überraschen", "frequency": 90},
-      {"word": "übernachten", "frequency": 90},
-      {"word": "überwinden", "frequency": 90},
-      {"word": "ändere", "frequency": 88},
-      {"word": "änderte", "frequency": 88},
-      {"word": "öffnete", "frequency": 88},
-      {"word": "ärgert", "frequency": 88},
-      {"word": "ängstlich", "frequency": 88},
-      {"word": "überprüfe", "frequency": 88},
-      {"word": "überwachen", "frequency": 88},
-      {"word": "überwacht", "frequency": 88},
-      {"word": "überreden", "frequency": 88},
-      {"word": "überstehen", "frequency": 88},
-      {"word": "überstanden", "frequency": 88},
-      {"word": "übertreiben", "frequency": 88},
-      {"word": "überflüssig", "frequency": 88},
-      {"word": "überaus", "frequency": 88},
-      {"word": "übe", "frequency": 86},
-      {"word": "überredet", "frequency": 86},
-      {"word": "überqueren", "frequency": 86},
-      {"word": "überein", "frequency": 86},
-      {"word": "überdenken", "frequency": 86},
-      {"word": "überfahren", "frequency": 86},
-      {"word": "überfallen", "frequency": 86},
-      {"word": "ähnelt", "frequency": 86}
+      {
+        "word": "ändern",
+        "frequency": 137,
+        "backupRank": 821
+      },
+      {
+        "word": "Ärger",
+        "frequency": 133,
+        "backupRank": 956
+      },
+      {
+        "word": "öffnen",
+        "frequency": 133,
+        "backupRank": 1154
+      },
+      {
+        "word": "überrascht",
+        "frequency": 128,
+        "backupRank": 1314
+      },
+      {
+        "word": "überleben",
+        "frequency": 128,
+        "backupRank": 1333
+      },
+      {
+        "word": "übernehmen",
+        "frequency": 128,
+        "backupRank": 1381
+      },
+      {
+        "word": "übrig",
+        "frequency": 128,
+        "backupRank": 1422
+      },
+      {
+        "word": "überprüfen",
+        "frequency": 128,
+        "backupRank": 1738
+      },
+      {
+        "word": "überlegen",
+        "frequency": 123,
+        "backupRank": 1806
+      },
+      {
+        "word": "ähnlich",
+        "frequency": 123,
+        "backupRank": 1894
+      },
+      {
+        "word": "überzeugt",
+        "frequency": 123,
+        "backupRank": 1928
+      },
+      {
+        "word": "überlebt",
+        "frequency": 123,
+        "backupRank": 2052
+      },
+      {
+        "word": "ändert",
+        "frequency": 123,
+        "backupRank": 2137
+      },
+      {
+        "word": "überzeugen",
+        "frequency": 123,
+        "backupRank": 2189
+      },
+      {
+        "word": "übersetzt",
+        "frequency": 123,
+        "backupRank": 2191
+      },
+      {
+        "word": "älter",
+        "frequency": 123,
+        "backupRank": 2253
+      },
+      {
+        "word": "überlegt",
+        "frequency": 123,
+        "backupRank": 2265
+      },
+      {
+        "word": "überprüft",
+        "frequency": 123,
+        "backupRank": 2296
+      },
+      {
+        "word": "überlassen",
+        "frequency": 118,
+        "backupRank": 2614
+      },
+      {
+        "word": "übergeben",
+        "frequency": 118,
+        "backupRank": 2644
+      },
+      {
+        "word": "öffnet",
+        "frequency": 118,
+        "backupRank": 2678
+      },
+      {
+        "word": "öffne",
+        "frequency": 118,
+        "backupRank": 2817
+      },
+      {
+        "word": "äußerst",
+        "frequency": 118,
+        "backupRank": 2959
+      },
+      {
+        "word": "übernehme",
+        "frequency": 118,
+        "backupRank": 2974
+      },
+      {
+        "word": "üben",
+        "frequency": 118,
+        "backupRank": 3221
+      },
+      {
+        "word": "überfallen",
+        "frequency": 118,
+        "backupRank": 3304
+      },
+      {
+        "word": "überraschen",
+        "frequency": 114,
+        "backupRank": 3556
+      },
+      {
+        "word": "übersehen",
+        "frequency": 114,
+        "backupRank": 3631
+      },
+      {
+        "word": "überwachen",
+        "frequency": 114,
+        "backupRank": 4231
+      },
+      {
+        "word": "übernimmt",
+        "frequency": 114,
+        "backupRank": 4262
+      },
+      {
+        "word": "übertrieben",
+        "frequency": 114,
+        "backupRank": 4480
+      },
+      {
+        "word": "übernommen",
+        "frequency": 114,
+        "backupRank": 4518
+      },
+      {
+        "word": "übertragen",
+        "frequency": 114,
+        "backupRank": 4532
+      },
+      {
+        "word": "überlege",
+        "frequency": 114,
+        "backupRank": 4585
+      },
+      {
+        "word": "übliche",
+        "frequency": 114,
+        "backupRank": 4619
+      },
+      {
+        "word": "öffentlich",
+        "frequency": 114,
+        "backupRank": 4723
+      },
+      {
+        "word": "überreden",
+        "frequency": 114,
+        "backupRank": 4859
+      },
+      {
+        "word": "üblich",
+        "frequency": 109,
+        "backupRank": 5055
+      },
+      {
+        "word": "überfahren",
+        "frequency": 109,
+        "backupRank": 5132
+      },
+      {
+        "word": "übernachten",
+        "frequency": 109,
+        "backupRank": 5181
+      },
+      {
+        "word": "überwacht",
+        "frequency": 109,
+        "backupRank": 5346
+      },
+      {
+        "word": "öffentlichen",
+        "frequency": 109,
+        "backupRank": 5504
+      },
+      {
+        "word": "ärgern",
+        "frequency": 109,
+        "backupRank": 5528
+      },
+      {
+        "word": "öffentliche",
+        "frequency": 109,
+        "backupRank": 5620
+      },
+      {
+        "word": "ältere",
+        "frequency": 109,
+        "backupRank": 5886
+      },
+      {
+        "word": "überprüfe",
+        "frequency": 109,
+        "backupRank": 6033
+      },
+      {
+        "word": "überraschend",
+        "frequency": 109,
+        "backupRank": 6048
+      },
+      {
+        "word": "überzeugend",
+        "frequency": 109,
+        "backupRank": 6108
+      },
+      {
+        "word": "überstehen",
+        "frequency": 109,
+        "backupRank": 6314
+      },
+      {
+        "word": "älteren",
+        "frequency": 109,
+        "backupRank": 6321
+      },
+      {
+        "word": "ähnliches",
+        "frequency": 109,
+        "backupRank": 6454
+      },
+      {
+        "word": "überwinden",
+        "frequency": 109,
+        "backupRank": 6476
+      },
+      {
+        "word": "überaus",
+        "frequency": 109,
+        "backupRank": 6525
+      },
+      {
+        "word": "überein",
+        "frequency": 109,
+        "backupRank": 6633
+      },
+      {
+        "word": "üblichen",
+        "frequency": 109,
+        "backupRank": 6677
+      },
+      {
+        "word": "überredet",
+        "frequency": 109,
+        "backupRank": 6880
+      },
+      {
+        "word": "ängstlich",
+        "frequency": 109,
+        "backupRank": 6960
+      },
+      {
+        "word": "übertreiben",
+        "frequency": 103,
+        "backupRank": 7031
+      },
+      {
+        "word": "überdenken",
+        "frequency": 103,
+        "backupRank": 7045
+      },
+      {
+        "word": "älteste",
+        "frequency": 103,
+        "backupRank": 7216
+      },
+      {
+        "word": "öffnete",
+        "frequency": 103,
+        "backupRank": 7245
+      },
+      {
+        "word": "überstanden",
+        "frequency": 103,
+        "backupRank": 7350
+      },
+      {
+        "word": "änderte",
+        "frequency": 103,
+        "backupRank": 7528
+      },
+      {
+        "word": "ältesten",
+        "frequency": 103,
+        "backupRank": 7726
+      },
+      {
+        "word": "übrigen",
+        "frequency": 103,
+        "backupRank": 7731
+      },
+      {
+        "word": "ändere",
+        "frequency": 103,
+        "backupRank": 7935
+      },
+      {
+        "word": "überflüssig",
+        "frequency": 103,
+        "backupRank": 8317
+      },
+      {
+        "word": "überqueren",
+        "frequency": 103,
+        "backupRank": 8329
+      },
+      {
+        "word": "übersetzen",
+        "frequency": 103,
+        "backupRank": 8823
+      },
+      {
+        "word": "ärgert",
+        "frequency": 103,
+        "backupRank": 8998
+      },
+      {
+        "word": "ähnliche",
+        "frequency": 103,
+        "backupRank": 9364
+      },
+      {
+        "word": "ähnelt",
+        "frequency": 103,
+        "backupRank": 9460
+      },
+      {
+        "word": "übe",
+        "frequency": 103,
+        "backupRank": 9851
+      },
+      {
+        "word": "übernahm",
+        "frequency": 103,
+        "backupRank": 9989
+      }
     ],
     "everyday_nouns_adjectives": [
-      {"word": "Bus", "frequency": 100},
-      {"word": "Chef", "frequency": 98},
-      {"word": "Job", "frequency": 98},
-      {"word": "Sorge", "frequency": 98},
-      {"word": "Wand", "frequency": 98},
-      {"word": "Bein", "frequency": 98},
-      {"word": "Mama", "frequency": 98},
-      {"word": "Papa", "frequency": 98},
-      {"word": "toll", "frequency": 98},
-      {"word": "Taxi", "frequency": 96},
-      {"word": "Ball", "frequency": 96},
-      {"word": "Ding", "frequency": 96},
-      {"word": "Dame", "frequency": 96},
-      {"word": "Oma", "frequency": 94},
-      {"word": "Opa", "frequency": 94},
-      {"word": "Decke", "frequency": 94},
-      {"word": "Schmerzen", "frequency": 94},
-      {"word": "wunderschön", "frequency": 94},
-      {"word": "Stock", "frequency": 92},
-      {"word": "Labor", "frequency": 92},
-      {"word": "Signal", "frequency": 92},
-      {"word": "Alarm", "frequency": 92},
-      {"word": "Beweise", "frequency": 92},
-      {"word": "Schulden", "frequency": 92},
-      {"word": "Träume", "frequency": 92},
-      {"word": "Nerven", "frequency": 92},
-      {"word": "Zeug", "frequency": 92},
-      {"word": "Lüge", "frequency": 92},
-      {"word": "Vergnügen", "frequency": 92},
-      {"word": "toller", "frequency": 92},
-      {"word": "tolles", "frequency": 92},
-      {"word": "fantastisch", "frequency": 92},
-      {"word": "dumm", "frequency": 92},
-      {"word": "Gift", "frequency": 90},
-      {"word": "Anrufe", "frequency": 90},
-      {"word": "Unsinn", "frequency": 90},
-      {"word": "Trick", "frequency": 90},
-      {"word": "wundervoll", "frequency": 90},
-      {"word": "schlau", "frequency": 90},
-      {"word": "netter", "frequency": 90},
-      {"word": "blöd", "frequency": 90},
-      {"word": "Befehle", "frequency": 88},
-      {"word": "Quatsch", "frequency": 88},
-      {"word": "Blödsinn", "frequency": 88},
-      {"word": "Lügner", "frequency": 88},
-      {"word": "Kerl", "frequency": 88},
-      {"word": "blöde", "frequency": 88},
-      {"word": "Mist", "frequency": 86}
+      {
+        "word": "toll",
+        "frequency": 146,
+        "backupRank": 392
+      },
+      {
+        "word": "Kerl",
+        "frequency": 146,
+        "backupRank": 443
+      },
+      {
+        "word": "Job",
+        "frequency": 141,
+        "backupRank": 451
+      },
+      {
+        "word": "Mama",
+        "frequency": 141,
+        "backupRank": 467
+      },
+      {
+        "word": "Sorge",
+        "frequency": 141,
+        "backupRank": 582
+      },
+      {
+        "word": "Ding",
+        "frequency": 141,
+        "backupRank": 588
+      },
+      {
+        "word": "Papa",
+        "frequency": 141,
+        "backupRank": 617
+      },
+      {
+        "word": "Mist",
+        "frequency": 137,
+        "backupRank": 794
+      },
+      {
+        "word": "Zeug",
+        "frequency": 137,
+        "backupRank": 859
+      },
+      {
+        "word": "dumm",
+        "frequency": 133,
+        "backupRank": 955
+      },
+      {
+        "word": "Chef",
+        "frequency": 133,
+        "backupRank": 1036
+      },
+      {
+        "word": "Dame",
+        "frequency": 133,
+        "backupRank": 1051
+      },
+      {
+        "word": "Beweise",
+        "frequency": 133,
+        "backupRank": 1077
+      },
+      {
+        "word": "wunderschön",
+        "frequency": 128,
+        "backupRank": 1260
+      },
+      {
+        "word": "Vergnügen",
+        "frequency": 128,
+        "backupRank": 1343
+      },
+      {
+        "word": "Unsinn",
+        "frequency": 128,
+        "backupRank": 1451
+      },
+      {
+        "word": "Ball",
+        "frequency": 128,
+        "backupRank": 1460
+      },
+      {
+        "word": "fantastisch",
+        "frequency": 128,
+        "backupRank": 1522
+      },
+      {
+        "word": "Träume",
+        "frequency": 128,
+        "backupRank": 1552
+      },
+      {
+        "word": "Taxi",
+        "frequency": 128,
+        "backupRank": 1595
+      },
+      {
+        "word": "Wand",
+        "frequency": 128,
+        "backupRank": 1604
+      },
+      {
+        "word": "Bus",
+        "frequency": 128,
+        "backupRank": 1605
+      },
+      {
+        "word": "Quatsch",
+        "frequency": 128,
+        "backupRank": 1612
+      },
+      {
+        "word": "Bein",
+        "frequency": 128,
+        "backupRank": 1627
+      },
+      {
+        "word": "blöd",
+        "frequency": 128,
+        "backupRank": 1632
+      },
+      {
+        "word": "Lüge",
+        "frequency": 128,
+        "backupRank": 1646
+      },
+      {
+        "word": "Oma",
+        "frequency": 128,
+        "backupRank": 1662
+      },
+      {
+        "word": "Befehle",
+        "frequency": 128,
+        "backupRank": 1706
+      },
+      {
+        "word": "Schmerzen",
+        "frequency": 128,
+        "backupRank": 1707
+      },
+      {
+        "word": "Labor",
+        "frequency": 123,
+        "backupRank": 1858
+      },
+      {
+        "word": "netter",
+        "frequency": 123,
+        "backupRank": 1889
+      },
+      {
+        "word": "Nerven",
+        "frequency": 123,
+        "backupRank": 1980
+      },
+      {
+        "word": "Opa",
+        "frequency": 123,
+        "backupRank": 2021
+      },
+      {
+        "word": "Schulden",
+        "frequency": 123,
+        "backupRank": 2038
+      },
+      {
+        "word": "blöde",
+        "frequency": 123,
+        "backupRank": 2056
+      },
+      {
+        "word": "Blödsinn",
+        "frequency": 123,
+        "backupRank": 2067
+      },
+      {
+        "word": "toller",
+        "frequency": 123,
+        "backupRank": 2083
+      },
+      {
+        "word": "Stock",
+        "frequency": 123,
+        "backupRank": 2088
+      },
+      {
+        "word": "schlau",
+        "frequency": 123,
+        "backupRank": 2239
+      },
+      {
+        "word": "Trick",
+        "frequency": 123,
+        "backupRank": 2261
+      },
+      {
+        "word": "Signal",
+        "frequency": 123,
+        "backupRank": 2302
+      },
+      {
+        "word": "wundervoll",
+        "frequency": 123,
+        "backupRank": 2308
+      },
+      {
+        "word": "Anrufe",
+        "frequency": 123,
+        "backupRank": 2353
+      },
+      {
+        "word": "Lügner",
+        "frequency": 123,
+        "backupRank": 2358
+      },
+      {
+        "word": "tolles",
+        "frequency": 123,
+        "backupRank": 2374
+      },
+      {
+        "word": "Alarm",
+        "frequency": 123,
+        "backupRank": 2398
+      },
+      {
+        "word": "Gift",
+        "frequency": 123,
+        "backupRank": 2461
+      },
+      {
+        "word": "Decke",
+        "frequency": 123,
+        "backupRank": 2483
+      }
     ],
     "everyday_verbs_pronouns": [
-      {"word": "machst", "frequency": 102},
-      {"word": "warst", "frequency": 100},
-      {"word": "kommst", "frequency": 100},
-      {"word": "gehst", "frequency": 100},
-      {"word": "siehst", "frequency": 98},
-      {"word": "denkst", "frequency": 98},
-      {"word": "meinst", "frequency": 98},
-      {"word": "glaubst", "frequency": 98},
-      {"word": "brauchst", "frequency": 98},
-      {"word": "solltest", "frequency": 98},
-      {"word": "würdest", "frequency": 98},
-      {"word": "hättest", "frequency": 98},
-      {"word": "könntest", "frequency": 98},
-      {"word": "möchtest", "frequency": 98},
-      {"word": "kennst", "frequency": 96},
-      {"word": "sagst", "frequency": 96},
-      {"word": "verstehst", "frequency": 96},
-      {"word": "tust", "frequency": 96},
-      {"word": "hattest", "frequency": 96},
-      {"word": "darfst", "frequency": 96},
-      {"word": "findest", "frequency": 96},
-      {"word": "magst", "frequency": 96},
-      {"word": "gibst", "frequency": 96},
-      {"word": "nimmst", "frequency": 96},
-      {"word": "bekommst", "frequency": 96},
-      {"word": "euren", "frequency": 96},
-      {"word": "eurer", "frequency": 96},
-      {"word": "freue", "frequency": 96},
-      {"word": "nimm", "frequency": 96},
-      {"word": "wärst", "frequency": 94},
-      {"word": "hältst", "frequency": 94},
-      {"word": "hörst", "frequency": 94},
-      {"word": "redest", "frequency": 94},
-      {"word": "erinnerst", "frequency": 94},
-      {"word": "liebst", "frequency": 94},
-      {"word": "bleibst", "frequency": 94},
-      {"word": "fühlst", "frequency": 94},
-      {"word": "bringst", "frequency": 94},
-      {"word": "konntest", "frequency": 94},
-      {"word": "wusstest", "frequency": 94},
-      {"word": "wurdest", "frequency": 94},
-      {"word": "schaffst", "frequency": 94},
-      {"word": "sprichst", "frequency": 94},
-      {"word": "stehst", "frequency": 94},
-      {"word": "arbeitest", "frequency": 94},
-      {"word": "fährst", "frequency": 94},
-      {"word": "spielst", "frequency": 94},
-      {"word": "hilfst", "frequency": 94},
-      {"word": "seht", "frequency": 94},
-      {"word": "wisst", "frequency": 94},
-      {"word": "eurem", "frequency": 94},
-      {"word": "fahre", "frequency": 94},
-      {"word": "schicke", "frequency": 94},
-      {"word": "lächeln", "frequency": 94},
-      {"word": "sieh", "frequency": 94},
-      {"word": "schau", "frequency": 94},
-      {"word": "hör", "frequency": 94},
-      {"word": "bring", "frequency": 94},
-      {"word": "vergiss", "frequency": 94},
-      {"word": "hilf", "frequency": 94},
-      {"word": "kriegst", "frequency": 92},
-      {"word": "suchst", "frequency": 92},
-      {"word": "lebst", "frequency": 92},
-      {"word": "erzählst", "frequency": 92},
-      {"word": "haltet", "frequency": 92},
-      {"word": "nehmt", "frequency": 92},
-      {"word": "wart", "frequency": 92},
-      {"word": "gebt", "frequency": 92},
-      {"word": "helft", "frequency": 92},
-      {"word": "solltet", "frequency": 92},
-      {"word": "deines", "frequency": 92},
-      {"word": "verspreche", "frequency": 92},
-      {"word": "kümmere", "frequency": 92},
-      {"word": "schätze", "frequency": 92},
-      {"word": "rufe", "frequency": 92},
-      {"word": "hole", "frequency": 92},
-      {"word": "fürchte", "frequency": 92},
-      {"word": "treffe", "frequency": 92},
-      {"word": "vermisse", "frequency": 92},
-      {"word": "vertraue", "frequency": 92},
-      {"word": "mitkommen", "frequency": 92},
-      {"word": "beeilen", "frequency": 92},
-      {"word": "weitermachen", "frequency": 92},
-      {"word": "probieren", "frequency": 92},
-      {"word": "aufmachen", "frequency": 92},
-      {"word": "pass", "frequency": 92},
-      {"word": "hol", "frequency": 92},
-      {"word": "zeig", "frequency": 92},
-      {"word": "fahr", "frequency": 92},
-      {"word": "frag", "frequency": 92},
-      {"word": "denk", "frequency": 92},
-      {"word": "stell", "frequency": 92},
-      {"word": "leg", "frequency": 92},
-      {"word": "steh", "frequency": 92},
-      {"word": "zieh", "frequency": 92},
-      {"word": "schlaf", "frequency": 92},
-      {"word": "sagtest", "frequency": 90},
-      {"word": "meins", "frequency": 90},
-      {"word": "hingehen", "frequency": 90},
-      {"word": "klopfen", "frequency": 90},
-      {"word": "reinkommen", "frequency": 90},
-      {"word": "herkommen", "frequency": 90},
-      {"word": "wehtun", "frequency": 88},
-      {"word": "müsst", "frequency": 80}
+      {
+        "word": "hör",
+        "frequency": 151,
+        "backupRank": 213
+      },
+      {
+        "word": "machst",
+        "frequency": 151,
+        "backupRank": 264
+      },
+      {
+        "word": "warst",
+        "frequency": 146,
+        "backupRank": 327
+      },
+      {
+        "word": "siehst",
+        "frequency": 146,
+        "backupRank": 332
+      },
+      {
+        "word": "sieh",
+        "frequency": 146,
+        "backupRank": 361
+      },
+      {
+        "word": "meinst",
+        "frequency": 146,
+        "backupRank": 391
+      },
+      {
+        "word": "solltest",
+        "frequency": 146,
+        "backupRank": 439
+      },
+      {
+        "word": "kommst",
+        "frequency": 141,
+        "backupRank": 466
+      },
+      {
+        "word": "denkst",
+        "frequency": 141,
+        "backupRank": 473
+      },
+      {
+        "word": "nimm",
+        "frequency": 141,
+        "backupRank": 482
+      },
+      {
+        "word": "sagst",
+        "frequency": 141,
+        "backupRank": 509
+      },
+      {
+        "word": "schau",
+        "frequency": 141,
+        "backupRank": 510
+      },
+      {
+        "word": "würdest",
+        "frequency": 141,
+        "backupRank": 530
+      },
+      {
+        "word": "glaubst",
+        "frequency": 141,
+        "backupRank": 532
+      },
+      {
+        "word": "gehst",
+        "frequency": 141,
+        "backupRank": 552
+      },
+      {
+        "word": "hättest",
+        "frequency": 141,
+        "backupRank": 563
+      },
+      {
+        "word": "tust",
+        "frequency": 141,
+        "backupRank": 584
+      },
+      {
+        "word": "brauchst",
+        "frequency": 141,
+        "backupRank": 615
+      },
+      {
+        "word": "kennst",
+        "frequency": 141,
+        "backupRank": 635
+      },
+      {
+        "word": "bring",
+        "frequency": 141,
+        "backupRank": 642
+      },
+      {
+        "word": "pass",
+        "frequency": 141,
+        "backupRank": 648
+      },
+      {
+        "word": "hattest",
+        "frequency": 137,
+        "backupRank": 688
+      },
+      {
+        "word": "könntest",
+        "frequency": 137,
+        "backupRank": 713
+      },
+      {
+        "word": "seht",
+        "frequency": 137,
+        "backupRank": 714
+      },
+      {
+        "word": "hol",
+        "frequency": 137,
+        "backupRank": 722
+      },
+      {
+        "word": "verstehst",
+        "frequency": 137,
+        "backupRank": 727
+      },
+      {
+        "word": "vergiss",
+        "frequency": 137,
+        "backupRank": 779
+      },
+      {
+        "word": "möchtest",
+        "frequency": 137,
+        "backupRank": 830
+      },
+      {
+        "word": "schätze",
+        "frequency": 137,
+        "backupRank": 836
+      },
+      {
+        "word": "redest",
+        "frequency": 137,
+        "backupRank": 843
+      },
+      {
+        "word": "wisst",
+        "frequency": 137,
+        "backupRank": 856
+      },
+      {
+        "word": "wärst",
+        "frequency": 137,
+        "backupRank": 867
+      },
+      {
+        "word": "zeig",
+        "frequency": 137,
+        "backupRank": 882
+      },
+      {
+        "word": "denk",
+        "frequency": 137,
+        "backupRank": 895
+      },
+      {
+        "word": "rufe",
+        "frequency": 133,
+        "backupRank": 906
+      },
+      {
+        "word": "hole",
+        "frequency": 133,
+        "backupRank": 925
+      },
+      {
+        "word": "zieh",
+        "frequency": 133,
+        "backupRank": 972
+      },
+      {
+        "word": "findest",
+        "frequency": 133,
+        "backupRank": 984
+      },
+      {
+        "word": "erinnerst",
+        "frequency": 133,
+        "backupRank": 1004
+      },
+      {
+        "word": "fahr",
+        "frequency": 133,
+        "backupRank": 1006
+      },
+      {
+        "word": "hilf",
+        "frequency": 133,
+        "backupRank": 1008
+      },
+      {
+        "word": "darfst",
+        "frequency": 133,
+        "backupRank": 1045
+      },
+      {
+        "word": "hältst",
+        "frequency": 133,
+        "backupRank": 1048
+      },
+      {
+        "word": "magst",
+        "frequency": 133,
+        "backupRank": 1085
+      },
+      {
+        "word": "stell",
+        "frequency": 133,
+        "backupRank": 1124
+      },
+      {
+        "word": "leg",
+        "frequency": 133,
+        "backupRank": 1133
+      },
+      {
+        "word": "steh",
+        "frequency": 133,
+        "backupRank": 1138
+      },
+      {
+        "word": "fürchte",
+        "frequency": 133,
+        "backupRank": 1159
+      },
+      {
+        "word": "fahre",
+        "frequency": 133,
+        "backupRank": 1197
+      },
+      {
+        "word": "euren",
+        "frequency": 133,
+        "backupRank": 1210
+      },
+      {
+        "word": "kriegst",
+        "frequency": 133,
+        "backupRank": 1249
+      },
+      {
+        "word": "schlaf",
+        "frequency": 128,
+        "backupRank": 1258
+      },
+      {
+        "word": "deines",
+        "frequency": 128,
+        "backupRank": 1268
+      },
+      {
+        "word": "sagtest",
+        "frequency": 128,
+        "backupRank": 1282
+      },
+      {
+        "word": "liebst",
+        "frequency": 128,
+        "backupRank": 1291
+      },
+      {
+        "word": "bleibst",
+        "frequency": 128,
+        "backupRank": 1293
+      },
+      {
+        "word": "kümmere",
+        "frequency": 128,
+        "backupRank": 1294
+      },
+      {
+        "word": "verspreche",
+        "frequency": 128,
+        "backupRank": 1313
+      },
+      {
+        "word": "frag",
+        "frequency": 128,
+        "backupRank": 1322
+      },
+      {
+        "word": "fühlst",
+        "frequency": 128,
+        "backupRank": 1364
+      },
+      {
+        "word": "gibst",
+        "frequency": 128,
+        "backupRank": 1379
+      },
+      {
+        "word": "nimmst",
+        "frequency": 128,
+        "backupRank": 1386
+      },
+      {
+        "word": "freue",
+        "frequency": 128,
+        "backupRank": 1420
+      },
+      {
+        "word": "haltet",
+        "frequency": 128,
+        "backupRank": 1430
+      },
+      {
+        "word": "nehmt",
+        "frequency": 128,
+        "backupRank": 1489
+      },
+      {
+        "word": "eurer",
+        "frequency": 128,
+        "backupRank": 1497
+      },
+      {
+        "word": "wusstest",
+        "frequency": 128,
+        "backupRank": 1549
+      },
+      {
+        "word": "bringst",
+        "frequency": 128,
+        "backupRank": 1617
+      },
+      {
+        "word": "konntest",
+        "frequency": 128,
+        "backupRank": 1623
+      },
+      {
+        "word": "bekommst",
+        "frequency": 128,
+        "backupRank": 1629
+      },
+      {
+        "word": "wart",
+        "frequency": 128,
+        "backupRank": 1669
+      },
+      {
+        "word": "lächeln",
+        "frequency": 128,
+        "backupRank": 1683
+      },
+      {
+        "word": "mitkommen",
+        "frequency": 128,
+        "backupRank": 1689
+      },
+      {
+        "word": "gebt",
+        "frequency": 128,
+        "backupRank": 1742
+      },
+      {
+        "word": "schaffst",
+        "frequency": 123,
+        "backupRank": 1766
+      },
+      {
+        "word": "sprichst",
+        "frequency": 123,
+        "backupRank": 1799
+      },
+      {
+        "word": "eurem",
+        "frequency": 123,
+        "backupRank": 1864
+      },
+      {
+        "word": "stehst",
+        "frequency": 123,
+        "backupRank": 1866
+      },
+      {
+        "word": "arbeitest",
+        "frequency": 123,
+        "backupRank": 1947
+      },
+      {
+        "word": "beeilen",
+        "frequency": 123,
+        "backupRank": 2000
+      },
+      {
+        "word": "wurdest",
+        "frequency": 123,
+        "backupRank": 2011
+      },
+      {
+        "word": "suchst",
+        "frequency": 123,
+        "backupRank": 2033
+      },
+      {
+        "word": "fährst",
+        "frequency": 123,
+        "backupRank": 2034
+      },
+      {
+        "word": "hingehen",
+        "frequency": 123,
+        "backupRank": 2090
+      },
+      {
+        "word": "klopfen",
+        "frequency": 123,
+        "backupRank": 2103
+      },
+      {
+        "word": "schicke",
+        "frequency": 123,
+        "backupRank": 2131
+      },
+      {
+        "word": "helft",
+        "frequency": 123,
+        "backupRank": 2160
+      },
+      {
+        "word": "solltet",
+        "frequency": 123,
+        "backupRank": 2176
+      },
+      {
+        "word": "weitermachen",
+        "frequency": 123,
+        "backupRank": 2197
+      },
+      {
+        "word": "treffe",
+        "frequency": 123,
+        "backupRank": 2214
+      },
+      {
+        "word": "spielst",
+        "frequency": 123,
+        "backupRank": 2242
+      },
+      {
+        "word": "vermisse",
+        "frequency": 123,
+        "backupRank": 2256
+      },
+      {
+        "word": "reinkommen",
+        "frequency": 123,
+        "backupRank": 2271
+      },
+      {
+        "word": "probieren",
+        "frequency": 123,
+        "backupRank": 2306
+      },
+      {
+        "word": "aufmachen",
+        "frequency": 123,
+        "backupRank": 2322
+      },
+      {
+        "word": "lebst",
+        "frequency": 123,
+        "backupRank": 2373
+      },
+      {
+        "word": "vertraue",
+        "frequency": 123,
+        "backupRank": 2400
+      },
+      {
+        "word": "wehtun",
+        "frequency": 123,
+        "backupRank": 2407
+      },
+      {
+        "word": "erzählst",
+        "frequency": 123,
+        "backupRank": 2420
+      },
+      {
+        "word": "herkommen",
+        "frequency": 123,
+        "backupRank": 2452
+      },
+      {
+        "word": "meins",
+        "frequency": 123,
+        "backupRank": 2460
+      },
+      {
+        "word": "hilfst",
+        "frequency": 123,
+        "backupRank": 2489
+      },
+      {
+        "word": "hörst",
+        "frequency": 110,
+        "backupRank": 858
+      },
+      {
+        "word": "müsst",
+        "frequency": 80,
+        "backupRank": 1041
+      }
     ]
   }
 }

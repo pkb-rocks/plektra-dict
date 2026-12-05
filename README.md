@@ -76,16 +76,27 @@ License:
 
 The German dictionary asset (`de_base.dict`) extends the `v1` base dictionary
 (`8c1463df544915197822d41ff2ec3ca498d9ac43c25dddfe81d6a16540166307`, 50,000 entries)
-with a curated, bounded supplement of 274 everyday German words in contemporary
-German orthography (`sources/de_base_everyday_words.json`), covering time/calendar/place
-words (including `vorgestern` and `übermorgen`), greetings/politeness, missing
-lowercase `ä/ö/ü`-initial words, everyday nouns/adjectives, and common 2nd-person
-verb forms. Frequencies are calibrated to the existing `de_base.dict` scale (`80..110`
-within `73..216`) and rebuilt via:
+with a curated, bounded supplement of 273 everyday German words in contemporary
+German orthography (`sources/de_base_everyday_words.json`). The `v1` German
+dictionary suffered from a lowercase initial-umlaut filter defect that left only
+11 lowercase words starting with an umlaut (`2` with `ä`, `1` with `ö`, `8` with `ü`)
+out of 50,000 entries, and omitted common conversational and time words such as
+`vorgestern`, `übermorgen`, `danke`, `hallo`, `Abend`, and 2nd-person verb forms.
+Words were selected from `dict_backup/de_base.json` in `pkb-rocks/plektra` (a legacy
+50,000-entry German subtitle frequency list whose exact upstream origin and licence
+are undocumented), plus 8 conservative everyday calendar/time words without a rank
+in that list. Ranked words derive their frequency from their `dict_backup/de_base.json`
+rank via the `v1` `de_base.dict` rank-to-frequency curve (median per `v1` rank band,
+capped at 160, with collision caps below `Horst`=112 and `musst`=82); unranked words
+keep conservative values (`82..86`).
+
+To rebuild `dicts/de_base.dict` deterministically from the verified `v1` base file:
 
 ```sh
+git show v1:dicts/de_base.dict > /tmp/de_base_v1.dict
 python3 scripts/apply_dict_supplement.py \
-  --input dicts/de_base.dict \
+  --input /tmp/de_base_v1.dict \
+  --expected-input-sha256 8c1463df544915197822d41ff2ec3ca498d9ac43c25dddfe81d6a16540166307 \
   --supplement sources/de_base_everyday_words.json \
   --output dicts/de_base.dict
 ```

@@ -19,6 +19,8 @@ This repo is the companion to the main app repo (`pkb-rocks/plektra`) and is use
 
 - `dicts/`: dictionary binaries to upload as release assets (`*_base.dict`)
 - `layouts/`: downloadable keyboard layouts (`*.json`)
+- `sources/`: curated word supplements used to maintain base dictionaries
+- `scripts/`: helper scripts for rebuilding dictionary assets
 - `docs/dicts-manifest.json`: generated dictionary manifest (GitHub Pages)
 - `docs/layouts-manifest.json`: generated layout manifest (GitHub Pages)
 - `docs/dicts-metadata.json`: manually maintained dictionary display metadata
@@ -71,6 +73,22 @@ License:
 
 - Source code: GPLv3
 - Produced morphological database: CC BY-SA 3.0
+
+The German dictionary asset (`de_base.dict`) extends the `v1` base dictionary
+(`8c1463df544915197822d41ff2ec3ca498d9ac43c25dddfe81d6a16540166307`, 50,000 entries)
+with a curated, bounded supplement of 274 everyday German words in contemporary
+German orthography (`sources/de_base_everyday_words.json`), covering time/calendar/place
+words (including `vorgestern` and `übermorgen`), greetings/politeness, missing
+lowercase `ä/ö/ü`-initial words, everyday nouns/adjectives, and common 2nd-person
+verb forms. Frequencies are calibrated to the existing `de_base.dict` scale (`80..110`
+within `73..216`) and rebuilt via:
+
+```sh
+python3 scripts/apply_dict_supplement.py \
+  --input dicts/de_base.dict \
+  --supplement sources/de_base_everyday_words.json \
+  --output dicts/de_base.dict
+```
 
 ## Cross-Repo Workflow (Practical)
 

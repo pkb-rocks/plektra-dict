@@ -1,0 +1,2 @@
+# Use the same ONNX Runtime release as the Android app.
+onnxruntime==1.23.0

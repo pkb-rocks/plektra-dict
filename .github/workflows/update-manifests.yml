@@ -41,6 +41,12 @@ jobs:
         with:
           python-version: '3.11'
       
+      - name: Install model validator
+        run: python3 -m pip install -r requirements-models.txt
+
+      - name: Check release contracts
+        run: python3 -m unittest discover -s tests
+
       - name: Run manifest updater
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -64,10 +70,13 @@ jobs:
           script: |
             const fs = require('fs');
             const changed = await exec.getExecOutput('git', ['diff', '--name-only', '--',
-              'docs/dicts-manifest.json', 'docs/layouts-manifest.json']);
+              'docs/dicts-manifest.json', 'docs/layouts-manifest.json', 'docs/models-manifest.json']);
             const paths = changed.stdout.trim().split('\n').filter(Boolean);
             if (!paths.length) {
-              core.info('No manifest changes to commit');
+              core.info('No manifest changes to commit. Rebuild Pages on a manual retry.');
+              if (context.eventName === 'workflow_dispatch') {
+                await github.rest.repos.requestPagesBuild(context.repo);
+              }
               return;
             }
             const head = await exec.getExecOutput('git', ['rev-parse', 'HEAD']);

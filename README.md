@@ -1,8 +1,74 @@
 # plektra-dict
 
-Asset repository for Plektra dictionaries (`.dict`) and downloadable keyboard layouts (`.json`).
+Asset repository for Plektra dictionaries (`.dict`), keyboard layouts (`.json`) and optional bilingual language models (`.zip`).
 
 This repo is the companion to the main app repo (`pkb-rocks/plektra`) and is used to keep APK size under control by distributing large assets separately through GitHub Releases + GitHub Pages manifests.
+
+## Language packs
+
+Each downloadable package pairs English with a second language. The first set covers
+German, French, Spanish, Italian, Dutch, Polish, Portuguese and Russian. Typing with
+the built-in dictionaries works without a model. After installation, the model runs
+locally. A missing dictionary is installed alongside the model. Imported dictionaries
+are preserved.
+
+The app reads the [model catalog](https://pkb.rocks/plektra-dict/models-manifest.json).
+It verifies the download and the two payload hashes, checks the tokenizer and runs
+a multi-token inference before switching versions. Removing a model leaves the
+dictionaries in place. The archive includes the model card, the GPL-3.0-only license
+and the exact training source revision. The models use [Tatoeba](https://tatoeba.org/)
+sentences by Tatoeba contributors under [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/).
+
+### What was tested for v3
+
+The [v3 evaluation](sources/models-v3.json) identifies each archive and the
+evaluation inputs by SHA-256. German + English and French + English use new
+training runs. The trainer excluded the evaluation sentences and the fixed
+regression prompts. Their exports were checked against the training weights at
+all token positions and on multi-token corrections.
+
+Spanish, Italian, Dutch, Polish, Portuguese and Russian retain their earlier
+weights. The training split for those runs may overlap the later sentence
+samples. Their perplexities are comparison measurements. All eight exports use
+the same Android interface and support offline inference.
+
+The sentence scores include bits per character (BPC) and token perplexity
+(PPL). For different tokenizers, compare BPC. Ranking and next-word results
+count hits on small, fixed sets of candidates or prompts. The extra eight
+next-word cases per archived language are diagnostic. Only complete single-token
+targets count as reachable. These scores describe the standalone model.
+The keyboard also uses dictionaries, personal suggestions and safeguards
+against replacing valid words.
+
+### Publishing a model update
+
+Build the archive and checksum with the
+[training tools](https://github.com/pkb-rocks/plektra/tree/main/tools/lm_training).
+Each release uses a new numeric tag, for example `v3`. Keep the name
+`plektra_lm_fr_en.zip` stable across French updates and supply its matching
+`plektra_lm_fr_en.zip.sha256`. Record the corresponding languages, architecture,
+license and display metadata in `docs/models-metadata.json`.
+
+Run the following checks using Python 3.11 or newer from the repository root.
+Set `BUNDLES` to a directory containing only the archives and their checksum files.
+
+```sh
+python3 -m pip install -r requirements-models.txt
+python3 -m unittest discover -s tests
+mkdir -p .local-work
+cp docs/models-manifest.json .local-work/preview.json
+python3 update_manifests.py --owner pkb-rocks --repo plektra-dict --release-tag v3 \
+  --local-dir "$BUNDLES" --models-manifest .local-work/preview.json
+```
+
+Check the archive against the Kotlin model loader and the release APK.
+Compare every source revision with the public repository. Attach all ZIPs and
+checksums to the same draft before publishing. For v3, include exactly eight archives and their eight checksums. The workflow re-reads public bytes,
+checks sizes, checksums, metadata, published source hashes, Android archive limits and native inference,
+then commits changed manifests to the default branch and requests a Pages rebuild.
+It retains entries from earlier releases for languages absent from the update.
+Reusing a published tag for different weights or rolling back the model catalog
+fails the update. Confirm that the served catalog agrees with the release assets.
 
 ## Repository Roles
 
@@ -28,6 +94,31 @@ This repo is the companion to the main app repo (`pkb-rocks/plektra`) and is use
 - `docs/RELEASE_PROCESS.md`: release + manifest automation details
 
 ## Corpus Sources and Credits
+
+### English, German and Italian base dictionaries
+
+Plektra derives its three bundled dictionaries from the [Android Open Source Project LatinIME v54 word lists](https://android.googlesource.com/platform/packages/inputmethods/LatinIME/+/127336e9f29d69607eab55982324b210279ae8c5/dictionaries/).
+For each of `de`, `en` and `it`, the first 50,000 entries after a stable sort by descending
+frequency in `<language>_wordlist.combined.gz` match the original Plektra lists.
+Plektra normalizes words, indexes prefixes and serializes the data as CBOR.
+The English primary index excludes five archaic forms. The German dictionary includes
+the separately credited supplement below.
+
+The [upstream package](https://android.googlesource.com/platform/packages/inputmethods/LatinIME/+/127336e9f29d69607eab55982324b210279ae8c5/Android.bp)
+declares Apache-2.0. Its complete notice, including the attribution to Lexiteria LLC,
+is reproduced in [`LatinIME-NOTICE.txt`](sources/LatinIME-NOTICE.txt). The upstream notice does not specify which languages
+the additional attribution covers.
+
+### German everyday words
+
+The German supplement uses 265 ranks from [Hermit Dave’s FrequencyWords, German 2018](https://github.com/hermitdave/FrequencyWords/blob/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/de/de_50k.txt).
+The source data and adapted rank data are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Plektra selected words, adjusted capitalization and mapped ranks to capped frequency bands.
+Eight additional entries have editorial frequencies. The ranking is based on
+[OPUS OpenSubtitles](https://opus.nlpl.eu/OpenSubtitles/), with data from [OpenSubtitles](https://www.opensubtitles.org/).
+See P. Lison and J. Tiedemann, *OpenSubtitles2016*, LREC 2016.
+
+### Additional dictionaries
 
 Some dictionary assets are built from public monolingual corpora.
 For this project we use data from the Leipzig Corpora Collection where applicable.
@@ -83,8 +174,8 @@ dictionary suffered from a lowercase initial-umlaut filter defect that left only
 out of 50,000 entries, and omitted common conversational and time words such as
 `vorgestern`, `übermorgen`, `danke`, `hallo`, `Abend`, and 2nd-person verb forms.
 Words were selected from `dict_backup/de_base.json` in `pkb-rocks/plektra` (a legacy
-50,000-entry German subtitle frequency list whose exact upstream origin and licence
-are undocumented), plus 8 conservative everyday calendar/time words without a rank
+conversion of the German 2018 FrequencyWords list credited above, original SHA-256
+`d9e50546fd7e8b6fe6542a2b33c51d1331092b2a3916ec09f80d97856068705b`), plus 8 conservative everyday calendar/time words without a rank
 in that list. Ranked words derive their frequency from their `dict_backup/de_base.json`
 rank via the `v1` `de_base.dict` rank-to-frequency curve (median per `v1` rank band,
 capped at 160, with collision caps below `Horst`=112 and `musst`=82); unranked words
@@ -178,3 +269,4 @@ Canonical app manifests:
 
 - `https://pkb.rocks/plektra-dict/dicts-manifest.json`
 - `https://pkb.rocks/plektra-dict/layouts-manifest.json`
+- `https://pkb.rocks/plektra-dict/models-manifest.json`

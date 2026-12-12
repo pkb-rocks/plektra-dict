@@ -2,8 +2,8 @@
   "target": "de_base.dict",
   "locale": "de-DE",
   "baseSha256": "8c1463df544915197822d41ff2ec3ca498d9ac43c25dddfe81d6a16540166307",
-  "source": "Selected from dict_backup/de_base.json in pkb-rocks/plektra (50,000-entry German subtitle frequency list; exact upstream origin and licence undocumented in the repository, see app/src/main/assets/common/third_party_notices.md), plus 8 conservative everyday calendar/time words without a rank in that list.",
-  "license": "Curated everyday German vocabulary in standard contemporary German orthography; individual vocabulary words are non-copyrightable linguistic facts. Frequencies are derived from dict_backup/de_base.json rank via the v1 de_base.dict rank-to-frequency curve (median frequency per v1 rank band, capped at 160, with collision caps below existing higher-priority entries Horst=112 and musst=82), and conservatively assigned (82..86) where no backup rank exists.",
+  "source": "Hermit Dave, FrequencyWords 2018 de_50k.txt (OPUS OpenSubtitles), revision 525f9b560de45753a5ea01069454e72e9aa541c6, via dict_backup/de_base.json in pkb-rocks/plektra. Selected words, adjusted spellings and converted 265 ranks. Eight additional entries are editorial.",
+  "license": "Adapted German rank data: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Source: https://github.com/hermitdave/FrequencyWords/blob/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/de/de_50k.txt",
   "frequencyCurve": {
     "method": "v1 de_base.dict rank-band median (capped at 160; collision caps: hörst<=110, müsst<=80; unranked words conservative 82..86)",
     "bands": [

@@ -6,8 +6,13 @@ This repo is the companion to the main app repo (`pkb-rocks/plektra`) and is use
 
 ## Language packs
 
-The v3 packages pair English with a second language. The first set covers
-German, French, Spanish, Italian, Dutch, Polish, Portuguese and Russian. Typing with
+Choose one language for offline predictions, or use a bilingual package if
+you switch to English while typing. The [v4 release](https://github.com/pkb-rocks/plektra-dict/releases/tag/v4)
+offers individual models for German, English, French, Spanish, Italian, Dutch,
+Polish, Portuguese and Russian. The [v3 release](https://github.com/pkb-rocks/plektra-dict/releases/tag/v3)
+pairs each of the other eight languages with English.
+
+Typing with
 the built-in dictionaries works without a model. After installation, the model runs
 locally. A missing dictionary is installed alongside the model. Imported dictionaries
 are preserved.
@@ -42,6 +47,34 @@ extra evaluation blocklist. Preserve the input digests, training parameters,
 source revision and export comparisons in the model card. The manifest builder
 checks the package against its language and source before publishing.
 
+### What was tested for v4
+
+The [v4 evaluation](sources/models-v4.json) links the nine packages to their
+source revision, checksums and test inputs. Each model was trained without its
+held-out sentences, the public regression cases or the extra next-word prompts.
+English training also excluded the dedicated English spelling cases.
+
+The report compares bits per character against v3 on the same sentences,
+using 120 documents per group. This measure accounts for the different
+tokenizers. Lower values mean the model assigned more probability to those
+sentences. Earlier training splits may overlap some test sentences, as
+described below. The next-word and correction samples are too small to
+estimate performance in everyday use. Each individual model also passed a
+comparison of the quantized Android export with the training weights.
+
+The report also gives a second next-word comparison under `matchedNextWord`.
+For each general held-out sentence, keep matches of `\S+` after the first two
+words. Strip trailing punctuation (`.,!?:;…»”")`), lowercase and keep words of
+at least two characters that fully match `CLEAN_WORD_RE` in
+[the evaluator](tools/lm_training/evaluate_lm.py). Skip sentences with no
+eligible words. Select the zero-based candidate at the sentence ID modulo
+the number of candidates. Give each model the original text up to that word
+with trailing whitespace removed, then call `predict_next_words_onnx`.
+Count exact lowercased matches in the first position and the first three.
+Words that the tokenizer cannot propose on their own stay in the denominator.
+These prompts were chosen separately from the fixed regression cases. A model
+can do better on sentence scores and worse at predicting the next word.
+
 ### What was tested for v3
 
 The [v3 evaluation](sources/models-v3.json) identifies each archive and the
@@ -67,7 +100,7 @@ against replacing valid words.
 
 Build the archive and checksum with the
 [training tools](https://github.com/pkb-rocks/plektra/tree/main/tools/lm_training).
-Each release uses a new numeric tag, for example `v3`. Keep the name
+Each release uses a new numeric tag, for example `v4`. Keep the name
 `plektra_lm_fr_en.zip` stable across French updates and supply its matching
 `plektra_lm_fr_en.zip.sha256`. Record the corresponding languages, architecture,
 license and display metadata in `docs/models-metadata.json`.
@@ -80,13 +113,14 @@ python3 -m pip install -r requirements-models.txt
 python3 -m unittest discover -s tests
 mkdir -p .local-work
 cp docs/models-manifest.json .local-work/preview.json
-python3 update_manifests.py --owner pkb-rocks --repo plektra-dict --release-tag v3 \
+python3 update_manifests.py --owner pkb-rocks --repo plektra-dict --release-tag v4 \
   --local-dir "$BUNDLES" --models-manifest .local-work/preview.json
 ```
 
 Check the archive against the Kotlin model loader and the release APK.
 Compare every source revision with the public repository. Attach all ZIPs and
-checksums to the same draft before publishing. For v3, include exactly eight archives and their eight checksums. The workflow re-reads public bytes,
+checksums to the same draft before publishing. For v4, include the nine single-language archives and their nine checksums.
+The v3 release keeps its eight bilingual archives and eight checksums. The workflow re-reads public bytes,
 checks sizes, checksums, metadata, published source hashes, Android archive limits and native inference,
 then commits changed manifests to the default branch and requests a Pages rebuild.
 It retains entries from earlier releases for languages absent from the update.

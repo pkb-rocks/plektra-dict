@@ -1,0 +1,645 @@
+{
+  "regressionSha256": "cef1ba38dc1abf8bc37dfc4a02de9a9adc79e1ce3a69048f7bb076df3ceb491e",
+  "additionalNextWordSha256": "63ccd3c056fccb03eb86f7a52e1785524a78bcf1c60e3a8c886ce53e4bb08f1c",
+  "models": {
+    "de": {
+      "sha256": "507f666baa290e335162a8c044fb39c3416157081f2e07f4a25fdf8ce01be87c",
+      "bytes": 24470757,
+      "sourceRevision": "ddcbd2cfa47a197c809bdeea4c2fd462afe88ad2",
+      "heldoutSha256": "12768443878f838653de4b3e5f0507c478636c863b475fbd77615214e755e328",
+      "evaluationSplit": "excluded_from_training",
+      "sentenceScores": {
+        "tatoeba_de_general": {
+          "ppl": 36.112,
+          "bpc": 1.213,
+          "tok_per_doc": 10.16,
+          "docs": 120,
+          "failed_docs": 0
+        },
+        "tatoeba_de_long_compounds": {
+          "ppl": 55.216,
+          "bpc": 1.3417,
+          "tok_per_doc": 17.35,
+          "docs": 120,
+          "failed_docs": 0
+        }
+      },
+      "previousBilingualBpc": {
+        "de_en": {
+          "tatoeba_de_general": 1.2453,
+          "tatoeba_de_long_compounds": 1.3739
+        }
+      },
+      "ranking": {
+        "de_compound_typo": {
+          "count": 50,
+          "rerank_top1": 32,
+          "lm_prefers_gold": 49
+        },
+        "de_negative_unchanged": {
+          "count": 48,
+          "unchanged_preferred": 20,
+          "no_false_autoreplace": 22
+        }
+      },
+      "nextWord": {
+        "next_word_de": {
+          "count": 16,
+          "reachable": 16,
+          "top1": 10,
+          "top3": 13
+        }
+      },
+      "correctionParity": {
+        "margin_error_p95": 0.4252767251640667,
+        "multi_token_pairs": 50,
+        "pairs": 50,
+        "strong_reversals": 0
+      },
+      "matchedNextWord": {
+        "de": {
+          "count": 399,
+          "reachable": 355,
+          "top1": 74,
+          "top3": 137
+        },
+        "de_en": {
+          "count": 399,
+          "reachable": 347,
+          "top1": 71,
+          "top3": 121
+        }
+      }
+    },
+    "en": {
+      "sha256": "610853d1dabbda3e8805c8110b0fbd7e0ad8d18cc80ac63d9aa6cbf7c8b9c902",
+      "bytes": 24259601,
+      "sourceRevision": "ddcbd2cfa47a197c809bdeea4c2fd462afe88ad2",
+      "heldoutSha256": "27b4adb9b885d7b2b98fabbdec7cbb731fe3d1be6161c57c5f67de6103e19143",
+      "evaluationSplit": "excluded_from_training",
+      "sentenceScores": {
+        "tatoeba_en_general": {
+          "ppl": 44.278,
+          "bpc": 1.4375,
+          "tok_per_doc": 12.39,
+          "docs": 120,
+          "failed_docs": 0
+        }
+      },
+      "previousBilingualBpc": {
+        "de_en": {
+          "tatoeba_en_general": 1.5101
+        },
+        "es_en": {
+          "tatoeba_en_general": 1.6526
+        },
+        "fr_en": {
+          "tatoeba_en_general": 1.5202
+        },
+        "it_en": {
+          "tatoeba_en_general": 1.6343
+        },
+        "nl_en": {
+          "tatoeba_en_general": 1.6863
+        },
+        "pl_en": {
+          "tatoeba_en_general": 1.7278
+        },
+        "pt_en": {
+          "tatoeba_en_general": 1.6329
+        },
+        "ru_en": {
+          "tatoeba_en_general": 1.674
+        }
+      },
+      "ranking": {
+        "en_negative_unchanged": {
+          "count": 8,
+          "unchanged_preferred": 8,
+          "no_false_autoreplace": 8
+        },
+        "en_positive_typo": {
+          "count": 16,
+          "rerank_top1": 15,
+          "lm_prefers_gold": 16
+        }
+      },
+      "nextWord": {
+        "next_word_en": {
+          "count": 12,
+          "reachable": 12,
+          "top1": 10,
+          "top3": 11
+        }
+      },
+      "correctionParity": {
+        "margin_error_p95": 0.2457440663592898,
+        "multi_token_pairs": 16,
+        "pairs": 16,
+        "strong_reversals": 0
+      },
+      "matchedNextWord": {
+        "en": {
+          "count": 400,
+          "reachable": 345,
+          "top1": 92,
+          "top3": 141
+        },
+        "de_en": {
+          "count": 400,
+          "reachable": 297,
+          "top1": 86,
+          "top3": 128
+        },
+        "es_en": {
+          "count": 400,
+          "reachable": 305,
+          "top1": 77,
+          "top3": 118
+        },
+        "fr_en": {
+          "count": 400,
+          "reachable": 307,
+          "top1": 85,
+          "top3": 133
+        },
+        "it_en": {
+          "count": 400,
+          "reachable": 315,
+          "top1": 83,
+          "top3": 120
+        },
+        "nl_en": {
+          "count": 400,
+          "reachable": 318,
+          "top1": 81,
+          "top3": 119
+        },
+        "pl_en": {
+          "count": 400,
+          "reachable": 307,
+          "top1": 74,
+          "top3": 118
+        },
+        "pt_en": {
+          "count": 400,
+          "reachable": 309,
+          "top1": 82,
+          "top3": 118
+        },
+        "ru_en": {
+          "count": 400,
+          "reachable": 300,
+          "top1": 80,
+          "top3": 118
+        }
+      }
+    },
+    "es": {
+      "sha256": "44c2471bba45f11e2cb139d41eef62890cea457642ccdfaea795db5d543a5c03",
+      "bytes": 24358900,
+      "sourceRevision": "ddcbd2cfa47a197c809bdeea4c2fd462afe88ad2",
+      "heldoutSha256": "ed91bec249fbb47ddd009c297f26f463cdb158eefc0427ee60f93abb153c3866",
+      "evaluationSplit": "excluded_from_training",
+      "sentenceScores": {
+        "tatoeba_es_general": {
+          "ppl": 52.138,
+          "bpc": 1.4868,
+          "tok_per_doc": 9.28,
+          "docs": 120,
+          "failed_docs": 0
+        }
+      },
+      "previousBilingualBpc": {
+        "es_en": {
+          "tatoeba_es_general": 1.5271
+        }
+      },
+      "ranking": {
+        "es_negative_unchanged": {
+          "count": 6,
+          "unchanged_preferred": 5,
+          "no_false_autoreplace": 5
+        },
+        "es_positive_typo": {
+          "count": 10,
+          "rerank_top1": 10,
+          "lm_prefers_gold": 10
+        }
+      },
+      "nextWord": {
+        "next_word_es": {
+          "count": 8,
+          "reachable": 7,
+          "top1": 5,
+          "top3": 5
+        }
+      },
+      "correctionParity": {
+        "margin_error_p95": 0.46317968748986676,
+        "multi_token_pairs": 10,
+        "pairs": 10,
+        "strong_reversals": 0
+      },
+      "matchedNextWord": {
+        "es": {
+          "count": 400,
+          "reachable": 342,
+          "top1": 74,
+          "top3": 114
+        },
+        "es_en": {
+          "count": 400,
+          "reachable": 329,
+          "top1": 82,
+          "top3": 125
+        }
+      }
+    },
+    "fr": {
+      "sha256": "5144cf8a392b0aa1481d79a63d108b715eea578993265d9bb449c0c06a4557e5",
+      "bytes": 24382928,
+      "sourceRevision": "ddcbd2cfa47a197c809bdeea4c2fd462afe88ad2",
+      "heldoutSha256": "a9a831fed0ca7a4ce1d024619461e109656071d0ab1a314fa976e787584f620d",
+      "evaluationSplit": "excluded_from_training",
+      "sentenceScores": {
+        "tatoeba_fr_accents_apostrophes": {
+          "ppl": 22.585,
+          "bpc": 1.297,
+          "tok_per_doc": 16.24,
+          "docs": 120,
+          "failed_docs": 0
+        },
+        "tatoeba_fr_general": {
+          "ppl": 27.036,
+          "bpc": 1.2911,
+          "tok_per_doc": 11.62,
+          "docs": 120,
+          "failed_docs": 0
+        }
+      },
+      "previousBilingualBpc": {
+        "fr_en": {
+          "tatoeba_fr_accents_apostrophes": 1.2915,
+          "tatoeba_fr_general": 1.288
+        }
+      },
+      "ranking": {
+        "fr_accent_typo": {
+          "count": 46,
+          "rerank_top1": 38,
+          "lm_prefers_gold": 44
+        },
+        "fr_apostrophe_typo": {
+          "count": 34,
+          "rerank_top1": 29,
+          "lm_prefers_gold": 34
+        },
+        "fr_negative_unchanged": {
+          "count": 44,
+          "unchanged_preferred": 21,
+          "no_false_autoreplace": 27
+        }
+      },
+      "nextWord": {
+        "next_word_fr": {
+          "count": 16,
+          "reachable": 15,
+          "top1": 8,
+          "top3": 13
+        }
+      },
+      "correctionParity": {
+        "margin_error_p95": 0.2647656148194013,
+        "multi_token_pairs": 73,
+        "pairs": 80,
+        "strong_reversals": 0
+      },
+      "matchedNextWord": {
+        "fr": {
+          "count": 398,
+          "reachable": 331,
+          "top1": 82,
+          "top3": 134
+        },
+        "fr_en": {
+          "count": 398,
+          "reachable": 317,
+          "top1": 89,
+          "top3": 136
+        }
+      }
+    },
+    "it": {
+      "sha256": "727cc8ede9d0df9595bb073e197438f49540bfa77f2049785d0c47083c328e42",
+      "bytes": 24297903,
+      "sourceRevision": "ddcbd2cfa47a197c809bdeea4c2fd462afe88ad2",
+      "heldoutSha256": "b976e06de26b7d1b748a75d9fc97558d51064aa3faa767c9f75d478f18f375c8",
+      "evaluationSplit": "excluded_from_training",
+      "sentenceScores": {
+        "tatoeba_it_general": {
+          "ppl": 45.16,
+          "bpc": 1.3804,
+          "tok_per_doc": 9.83,
+          "docs": 120,
+          "failed_docs": 0
+        }
+      },
+      "previousBilingualBpc": {
+        "it_en": {
+          "tatoeba_it_general": 1.5524
+        }
+      },
+      "ranking": {
+        "it_negative_unchanged": {
+          "count": 6,
+          "unchanged_preferred": 5,
+          "no_false_autoreplace": 5
+        },
+        "it_positive_typo": {
+          "count": 10,
+          "rerank_top1": 9,
+          "lm_prefers_gold": 10
+        }
+      },
+      "nextWord": {
+        "next_word_it": {
+          "count": 8,
+          "reachable": 7,
+          "top1": 0,
+          "top3": 1
+        }
+      },
+      "correctionParity": {
+        "margin_error_p95": 0.25753720775382355,
+        "multi_token_pairs": 10,
+        "pairs": 10,
+        "strong_reversals": 0
+      },
+      "matchedNextWord": {
+        "it": {
+          "count": 400,
+          "reachable": 337,
+          "top1": 86,
+          "top3": 141
+        },
+        "it_en": {
+          "count": 400,
+          "reachable": 310,
+          "top1": 60,
+          "top3": 112
+        }
+      }
+    },
+    "nl": {
+      "sha256": "d05691ccaef779d537410996f35dcb7c80986ec6c6818df7527e820c1bbb9db9",
+      "bytes": 24402196,
+      "sourceRevision": "ddcbd2cfa47a197c809bdeea4c2fd462afe88ad2",
+      "heldoutSha256": "96ca28d0bec02148537bd89e4c10a7fd114071ffcd6c36b4b719f070b3c5d8a4",
+      "evaluationSplit": "excluded_from_training",
+      "sentenceScores": {
+        "tatoeba_nl_general": {
+          "ppl": 68.625,
+          "bpc": 1.4859,
+          "tok_per_doc": 11.11,
+          "docs": 120,
+          "failed_docs": 0
+        }
+      },
+      "previousBilingualBpc": {
+        "nl_en": {
+          "tatoeba_nl_general": 1.4537
+        }
+      },
+      "ranking": {
+        "nl_negative_unchanged": {
+          "count": 6,
+          "unchanged_preferred": 4,
+          "no_false_autoreplace": 4
+        },
+        "nl_positive_typo": {
+          "count": 10,
+          "rerank_top1": 9,
+          "lm_prefers_gold": 10
+        }
+      },
+      "nextWord": {
+        "next_word_nl": {
+          "count": 8,
+          "reachable": 6,
+          "top1": 2,
+          "top3": 3
+        }
+      },
+      "correctionParity": {
+        "margin_error_p95": 0.08925156643504725,
+        "multi_token_pairs": 10,
+        "pairs": 10,
+        "strong_reversals": 0
+      },
+      "matchedNextWord": {
+        "nl": {
+          "count": 400,
+          "reachable": 362,
+          "top1": 73,
+          "top3": 128
+        },
+        "nl_en": {
+          "count": 400,
+          "reachable": 347,
+          "top1": 90,
+          "top3": 140
+        }
+      }
+    },
+    "pl": {
+      "sha256": "3f068415e0f6781c7baee85e8cd6f0a7e99d05013248b0e569edce92514b75ef",
+      "bytes": 24351417,
+      "sourceRevision": "ddcbd2cfa47a197c809bdeea4c2fd462afe88ad2",
+      "heldoutSha256": "012ad5a6c28b24d91d76eaeaa5aac15d6887b70c445fe96c62cdd63e1b38325b",
+      "evaluationSplit": "excluded_from_training",
+      "sentenceScores": {
+        "tatoeba_pl_general": {
+          "ppl": 105.637,
+          "bpc": 1.6877,
+          "tok_per_doc": 9.08,
+          "docs": 120,
+          "failed_docs": 0
+        }
+      },
+      "previousBilingualBpc": {
+        "pl_en": {
+          "tatoeba_pl_general": 1.5905
+        }
+      },
+      "ranking": {
+        "pl_negative_unchanged": {
+          "count": 6,
+          "unchanged_preferred": 5,
+          "no_false_autoreplace": 5
+        },
+        "pl_positive_typo": {
+          "count": 10,
+          "rerank_top1": 10,
+          "lm_prefers_gold": 10
+        }
+      },
+      "nextWord": {
+        "next_word_pl": {
+          "count": 8,
+          "reachable": 5,
+          "top1": 2,
+          "top3": 2
+        }
+      },
+      "correctionParity": {
+        "margin_error_p95": 0.17818848392677406,
+        "multi_token_pairs": 10,
+        "pairs": 10,
+        "strong_reversals": 0
+      },
+      "matchedNextWord": {
+        "pl": {
+          "count": 400,
+          "reachable": 312,
+          "top1": 47,
+          "top3": 90
+        },
+        "pl_en": {
+          "count": 400,
+          "reachable": 274,
+          "top1": 79,
+          "top3": 110
+        }
+      }
+    },
+    "pt": {
+      "sha256": "6b2cc95f74043c33c2e28c5635fdf66a085fc9482c4be58c8773d206e037562f",
+      "bytes": 24386596,
+      "sourceRevision": "ddcbd2cfa47a197c809bdeea4c2fd462afe88ad2",
+      "heldoutSha256": "c18ecb977a3e7bfbf9b740fdf28b62cbb141cf9b4d31ac5eb415e696a480ffec",
+      "evaluationSplit": "excluded_from_training",
+      "sentenceScores": {
+        "tatoeba_pt_general": {
+          "ppl": 60.899,
+          "bpc": 1.4333,
+          "tok_per_doc": 10.82,
+          "docs": 120,
+          "failed_docs": 0
+        }
+      },
+      "previousBilingualBpc": {
+        "pt_en": {
+          "tatoeba_pt_general": 1.4931
+        }
+      },
+      "ranking": {
+        "pt_negative_unchanged": {
+          "count": 6,
+          "unchanged_preferred": 5,
+          "no_false_autoreplace": 5
+        },
+        "pt_positive_typo": {
+          "count": 10,
+          "rerank_top1": 10,
+          "lm_prefers_gold": 10
+        }
+      },
+      "nextWord": {
+        "next_word_pt": {
+          "count": 8,
+          "reachable": 7,
+          "top1": 3,
+          "top3": 4
+        }
+      },
+      "correctionParity": {
+        "margin_error_p95": 0.16913527145322002,
+        "multi_token_pairs": 10,
+        "pairs": 10,
+        "strong_reversals": 0
+      },
+      "matchedNextWord": {
+        "pt": {
+          "count": 400,
+          "reachable": 339,
+          "top1": 74,
+          "top3": 122
+        },
+        "pt_en": {
+          "count": 400,
+          "reachable": 311,
+          "top1": 63,
+          "top3": 119
+        }
+      }
+    },
+    "ru": {
+      "sha256": "669d2d53f00c6404c4208ff8345eac4f7cabe37f3c3eaf174fe8b98ac4f30e10",
+      "bytes": 24427543,
+      "sourceRevision": "ddcbd2cfa47a197c809bdeea4c2fd462afe88ad2",
+      "heldoutSha256": "828e120a80855afc0f7f1a243c116b858f5c495fad49edadf2ceb731f52d17cd",
+      "evaluationSplit": "excluded_from_training",
+      "sentenceScores": {
+        "tatoeba_ru_general": {
+          "ppl": 48.233,
+          "bpc": 1.5243,
+          "tok_per_doc": 11.34,
+          "docs": 120,
+          "failed_docs": 0
+        }
+      },
+      "previousBilingualBpc": {
+        "ru_en": {
+          "tatoeba_ru_general": 1.8407
+        }
+      },
+      "ranking": {
+        "ru_negative_unchanged": {
+          "count": 6,
+          "unchanged_preferred": 5,
+          "no_false_autoreplace": 5
+        },
+        "ru_positive_typo": {
+          "count": 10,
+          "rerank_top1": 9,
+          "lm_prefers_gold": 10
+        }
+      },
+      "nextWord": {
+        "next_word_ru": {
+          "count": 8,
+          "reachable": 7,
+          "top1": 2,
+          "top3": 2
+        }
+      },
+      "correctionParity": {
+        "margin_error_p95": 0.4985649167284926,
+        "multi_token_pairs": 10,
+        "pairs": 10,
+        "strong_reversals": 0
+      },
+      "matchedNextWord": {
+        "ru": {
+          "count": 399,
+          "reachable": 259,
+          "top1": 59,
+          "top3": 100
+        },
+        "ru_en": {
+          "count": 399,
+          "reachable": 218,
+          "top1": 44,
+          "top3": 71
+        }
+      }
+    }
+  },
+  "runtime": {
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.5"
+  },
+  "englishRerankSha256": "31fc3f14e4174118ccf8f146c0fd4f181af468179673f3676b0712fc1b7a6c5b"
+}

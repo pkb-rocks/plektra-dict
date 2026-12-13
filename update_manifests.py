@@ -79,7 +79,13 @@ def derive_model_id_from_filename(filename: str) -> str:
 MODEL_FILES = {"model_stateless_int8.onnx", "tokenizer.json", "model_meta.json", "MODEL_CARD.md", "LICENSE"}
 MODEL_LIMIT = 64 * 1024 * 1024
 V3_MODELS = {f"plektra_lm_{language}_en.zip" for language in ("de", "es", "fr", "it", "nl", "pl", "pt", "ru")}
-RELEASE_BASE = "https://github.com/pkb-rocks/plektra-dict/releases/download/"
+APP_REPOSITORY = "https://github.com/pkb-rocks/plektra"
+DICT_REPOSITORY = "https://github.com/pkb-rocks/plektra-dict"
+RELEASE_BASE = DICT_REPOSITORY + "/releases/download/"
+MONO_CORPORA = {
+    "de": "deu", "en": "eng", "es": "spa", "fr": "fra", "it": "ita",
+    "nl": "nld", "pl": "pol", "pt": "por", "ru": "rus",
+}
 
 
 def read_asset(asset: Dict, limit: int) -> bytes:
@@ -97,9 +103,12 @@ def read_asset(asset: Dict, limit: int) -> bytes:
 
 
 @lru_cache(maxsize=32)
-def published_source_digest(revision: str, script: str) -> str:
+def published_source_digest(repository: str, revision: str, script: str) -> str:
     """Verify that the exact training script is available without a GitHub login."""
-    url = f"https://raw.githubusercontent.com/pkb-rocks/plektra/{revision}/{script}"
+    if repository not in (APP_REPOSITORY, DICT_REPOSITORY):
+        raise ValueError("Unknown training repository")
+    slug = repository.removeprefix("https://github.com/")
+    url = f"https://raw.githubusercontent.com/{slug}/{revision}/{script}"
     with urlopen(url, timeout=30) as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
@@ -134,11 +143,16 @@ def check_v3_report(item_id: str, digest: str, meta: dict, report: dict) -> None
         raise ValueError(f"{item_id}: archive differs from the v3 evaluation")
     if item_id not in {"de_en", "fr_en"}:
         return
+    exclusions = {report["regressionSha256"], approved["heldoutSha256"]}
+    check_refined_training(item_id, meta, exclusions)
+
+
+def check_refined_training(item_id: str, meta: dict, exclusions: set[str]) -> None:
+    """Require the recorded split, tokenizer and validated INT8 export to agree."""
     training = meta.get("training", {})
     metrics = meta.get("metrics", {})
     parity = metrics.get("onnx_parity", {})
     corrections = parity.get("corrections", {})
-    exclusions = {report["regressionSha256"], approved["heldoutSha256"]}
     if (meta["correspondingSource"]["script"] != "tools/lm_training/train_refined_lm.py"
             or training.get("languages") != item_id.split("_") or training.get("exclusion_version") != 2
             or training.get("tokenizer_sha256") != meta["tokenizerSha256"]
@@ -146,13 +160,29 @@ def check_v3_report(item_id: str, digest: str, meta: dict, report: dict) -> None
             or metrics.get("onnx_contract_valid") is not True or metrics.get("onnx_leak_count") != 0
             or metrics.get("onnx_sha256") != meta["onnxSha256"] or parity.get("passed") is not True
             or corrections.get("strong_reversals") != 0 or corrections.get("multi_token_pairs", 0) < 6):
-        raise ValueError(f"{item_id}: missing refined v3 training or export evidence")
+        raise ValueError(f"{item_id}: missing refined training or export evidence")
+
+
+def check_monolingual_training(item_id: str, meta: dict) -> None:
+    """Reject renamed bilingual runs and runs using translation links."""
+    training = meta.get("training", {})
+    corpus = MONO_CORPORA[item_id] + "_sentences_detailed.tsv.bz2"
+    inputs = training.get("inputs", {})
+    exclusions = training.get("eval_exclusions", [])
+    if (training.get("codeswitch_ratio") != 0 or set(inputs) != {corpus}
+            or not re.fullmatch(r"[a-f0-9]{64}", inputs[corpus])
+            or not re.fullmatch(r"[a-f0-9]{64}", training.get("train_texts_sha256", ""))
+            or len(set(exclusions)) < 2 or not all(re.fullmatch(r"[a-f0-9]{64}", h) for h in exclusions)):
+        raise ValueError(f"{item_id}: missing single-language corpus or evaluation evidence")
+    check_refined_training(item_id, meta, set())
 
 
 def verify_model(asset: Dict, item_id: str, tag: str, metadata: Dict) -> str:
     """Enforce the stateless Android bundle contract before advertising a download."""
     name = f"plektra_lm_{item_id}.zip"
-    if not re.fullmatch(r"v[1-9][0-9]{0,8}", tag) or not re.fullmatch(r"[a-z]{2}_en", item_id):
+    mono = item_id in MONO_CORPORA
+    if (not re.fullmatch(r"v[1-9][0-9]{0,8}", tag)
+            or not (mono or re.fullmatch(r"[a-z]{2}_en", item_id))):
         raise ValueError("Invalid language model ID or release tag")
     url = f"{RELEASE_BASE}{tag}/{name}"
     if asset["name"] != name or asset["browser_download_url"] != url:
@@ -191,19 +221,20 @@ def verify_model(asset: Dict, item_id: str, tag: str, metadata: Dict) -> str:
         ):
             raise ValueError(f"Catalog metadata mismatch for {item_id}")
         source = meta.get("correspondingSource")
-        if (not isinstance(source, dict) or source.get("repository") != "https://github.com/pkb-rocks/plektra"
+        repository = DICT_REPOSITORY if mono else APP_REPOSITORY
+        if (not isinstance(source, dict) or source.get("repository") != repository
                 or not re.fullmatch(r"[a-f0-9]{40}", source.get("gitRevision", ""))
                 or not re.fullmatch(r"tools/lm_training/[a-z0-9_]+\.py", source.get("script", ""))):
             raise ValueError(f"Missing pinned training source for {item_id}")
         source_hash = source.get("scriptSha256")
-        if not source_hash or published_source_digest(source["gitRevision"], source["script"]) != source_hash:
+        if not source_hash or published_source_digest(repository, source["gitRevision"], source["script"]) != source_hash:
             raise ValueError(f"Published training source mismatch for {item_id}")
         modules = source.get("moduleSha256", {})
         if not isinstance(modules, dict) or (source["script"].endswith("/train_refined_lm.py") and not modules):
             raise ValueError(f"Missing training module hashes for {item_id}")
         for module, expected_hash in modules.items():
             if (not re.fullmatch(r"[a-z0-9_]+\.py", module)
-                    or published_source_digest(source["gitRevision"], f"tools/lm_training/{module}") != expected_hash):
+                    or published_source_digest(repository, source["gitRevision"], f"tools/lm_training/{module}") != expected_hash):
                 raise ValueError(f"Published training module mismatch for {item_id}")
         if modules and meta.get("training", {}).get("source") != source:
             raise ValueError(f"Training and model card sources disagree for {item_id}")
@@ -217,6 +248,8 @@ def verify_model(asset: Dict, item_id: str, tag: str, metadata: Dict) -> str:
                 raise ValueError(f"{kind} hash mismatch in {name}")
         if "v3_report" in asset:
             check_v3_report(item_id, digest, meta, asset["v3_report"])
+        if mono:
+            check_monolingual_training(item_id, meta)
         check_inference(archive.read(meta["onnxFile"]), json.loads(archive.read("tokenizer.json")))
     return digest
 

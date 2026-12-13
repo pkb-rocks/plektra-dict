@@ -1,4 +1,85 @@
 {
+  "de": {
+    "name": "German (27M INT8)",
+    "shortDescription": "On-device neural reranking & next-word prediction • GPLv3",
+    "languageTag": "de-DE",
+    "languages": ["de"],
+    "architecture": "llama-27m-int8",
+    "license": "GPL-3.0-only",
+    "upstreamCorpus": "Tatoeba (CC BY 2.0 FR)"
+  },
+  "en": {
+    "name": "English (27M INT8)",
+    "shortDescription": "On-device neural reranking & next-word prediction • GPLv3",
+    "languageTag": "en-US",
+    "languages": ["en"],
+    "architecture": "llama-27m-int8",
+    "license": "GPL-3.0-only",
+    "upstreamCorpus": "Tatoeba (CC BY 2.0 FR)"
+  },
+  "es": {
+    "name": "Spanish (27M INT8)",
+    "shortDescription": "On-device neural reranking & next-word prediction • GPLv3",
+    "languageTag": "es-ES",
+    "languages": ["es"],
+    "architecture": "llama-27m-int8",
+    "license": "GPL-3.0-only",
+    "upstreamCorpus": "Tatoeba (CC BY 2.0 FR)"
+  },
+  "fr": {
+    "name": "French (27M INT8)",
+    "shortDescription": "On-device neural reranking & next-word prediction • GPLv3",
+    "languageTag": "fr-FR",
+    "languages": ["fr"],
+    "architecture": "llama-27m-int8",
+    "license": "GPL-3.0-only",
+    "upstreamCorpus": "Tatoeba (CC BY 2.0 FR)"
+  },
+  "it": {
+    "name": "Italian (27M INT8)",
+    "shortDescription": "On-device neural reranking & next-word prediction • GPLv3",
+    "languageTag": "it-IT",
+    "languages": ["it"],
+    "architecture": "llama-27m-int8",
+    "license": "GPL-3.0-only",
+    "upstreamCorpus": "Tatoeba (CC BY 2.0 FR)"
+  },
+  "nl": {
+    "name": "Dutch (27M INT8)",
+    "shortDescription": "On-device neural reranking & next-word prediction • GPLv3",
+    "languageTag": "nl-NL",
+    "languages": ["nl"],
+    "architecture": "llama-27m-int8",
+    "license": "GPL-3.0-only",
+    "upstreamCorpus": "Tatoeba (CC BY 2.0 FR)"
+  },
+  "pl": {
+    "name": "Polish (27M INT8)",
+    "shortDescription": "On-device neural reranking & next-word prediction • GPLv3",
+    "languageTag": "pl-PL",
+    "languages": ["pl"],
+    "architecture": "llama-27m-int8",
+    "license": "GPL-3.0-only",
+    "upstreamCorpus": "Tatoeba (CC BY 2.0 FR)"
+  },
+  "pt": {
+    "name": "Portuguese (27M INT8)",
+    "shortDescription": "On-device neural reranking & next-word prediction • GPLv3",
+    "languageTag": "pt-PT",
+    "languages": ["pt"],
+    "architecture": "llama-27m-int8",
+    "license": "GPL-3.0-only",
+    "upstreamCorpus": "Tatoeba (CC BY 2.0 FR)"
+  },
+  "ru": {
+    "name": "Russian (27M INT8)",
+    "shortDescription": "On-device neural reranking & next-word prediction • GPLv3",
+    "languageTag": "ru-RU",
+    "languages": ["ru"],
+    "architecture": "llama-27m-int8",
+    "license": "GPL-3.0-only",
+    "upstreamCorpus": "Tatoeba (CC BY 2.0 FR)"
+  },
   "de_en": {
     "name": "German + English (27M INT8)",
     "shortDescription": "On-device neural reranking & next-word prediction • GPLv3",

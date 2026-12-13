@@ -1,12 +1,12 @@
 # plektra-dict
 
-Asset repository for Plektra dictionaries (`.dict`), keyboard layouts (`.json`) and optional bilingual language models (`.zip`).
+Asset repository for Plektra dictionaries (`.dict`), keyboard layouts (`.json`) and optional language models (`.zip`).
 
 This repo is the companion to the main app repo (`pkb-rocks/plektra`) and is used to keep APK size under control by distributing large assets separately through GitHub Releases + GitHub Pages manifests.
 
 ## Language packs
 
-Each downloadable package pairs English with a second language. The first set covers
+The v3 packages pair English with a second language. The first set covers
 German, French, Spanish, Italian, Dutch, Polish, Portuguese and Russian. Typing with
 the built-in dictionaries works without a model. After installation, the model runs
 locally. A missing dictionary is installed alongside the model. Imported dictionaries
@@ -18,6 +18,29 @@ a multi-token inference before switching versions. Removing a model leaves the
 dictionaries in place. The archive includes the model card, the GPL-3.0-only license
 and the exact training source revision. The models use [Tatoeba](https://tatoeba.org/)
 sentences by Tatoeba contributors under [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/).
+
+### Training a single language
+
+The [trainer](tools/lm_training/train_refined_lm.py) supports German, English,
+French, Spanish, Italian, Dutch, Polish, Portuguese and Russian individually.
+Each run reads one Tatoeba detailed sentence export, trains its own tokenizer
+and uses a code-switching ratio of zero. It does not use translation links.
+The [published catalog](https://pkb.rocks/plektra-dict/models-manifest.json)
+lists the packages currently available.
+
+Generate the independent evaluation sets from the same raw snapshot before
+training. Set `RAW` to the directory containing the compressed Tatoeba exports.
+
+```sh
+python tools/lm_training/build_heldout.py --raw-dir "$RAW" --out-dir heldout \
+    --monolingual --languages de en fr es it nl pl pt ru
+```
+
+Exclude the corresponding held-out set and the fixed regression cases before
+training. Pass `tools/lm_training/additional_next_word_cases.jsonl` as an
+extra evaluation blocklist. Preserve the input digests, training parameters,
+source revision and export comparisons in the model card. The manifest builder
+checks the package against its language and source before publishing.
 
 ### What was tested for v3
 

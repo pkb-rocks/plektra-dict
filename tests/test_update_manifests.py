@@ -30,11 +30,11 @@ class UpdateManifestsModelTest(unittest.TestCase):
         self.catalog = self.root / "models-manifest.json"
         self.metadata = um.load_dicts_metadata(Path(um.__file__).parent / "docs/models-metadata.json")
 
-    def bundle(self, lang, *, override=None, extra=None, weights=b"onnx"):
-        model_id = lang + "_en"
+    def bundle(self, lang, *, mono=False, override=None, extra=None, weights=b"onnx"):
+        model_id = lang if mono else lang + "_en"
         path = self.bundle_dir / f"plektra_lm_{model_id}.zip"
         meta = {
-            "id": model_id, "schemaVersion": 1, "languages": [lang, "en"],
+            "id": model_id, "schemaVersion": 1, "languages": model_id.split("_"),
             "architecture": "llama-27m-int8", "license": "GPL-3.0-only",
             "upstreamCorpus": "Tatoeba (CC BY 2.0 FR)",
             "onnxFile": "model_stateless_int8.onnx", "tokenizerFile": "tokenizer.json",
@@ -42,13 +42,28 @@ class UpdateManifestsModelTest(unittest.TestCase):
                                     "gitRevision": "a"*40, "scriptSha256": "b"*64, "script": "tools/lm_training/train_multilang_lm.py"},
             "onnxSha256": hashlib.sha256(weights).hexdigest(),
             "tokenizerSha256": hashlib.sha256(b"{}").hexdigest(),
-            **(override or {}),
         }
+        if mono:
+            source = meta["correspondingSource"]
+            source.update(repository=um.DICT_REPOSITORY, script="tools/lm_training/train_refined_lm.py",
+                          moduleSha256={"training_loop.py": "b" * 64})
+            meta["training"] = {
+                "languages": [lang], "source": source, "tokenizer_sha256": meta["tokenizerSha256"],
+                "exclusion_version": 2, "eval_exclusions": ["1" * 64, "2" * 64],
+                "inputs": {um.MONO_CORPORA[lang] + "_sentences_detailed.tsv.bz2": "3" * 64},
+                "train_texts_sha256": "4" * 64, "codeswitch_ratio": 0,
+            }
+            meta["metrics"] = {
+                "onnx_contract_valid": True, "onnx_leak_count": 0, "onnx_sha256": meta["onnxSha256"],
+                "onnx_parity": {"passed": True, "corrections": {"multi_token_pairs": 24, "strong_reversals": 0}},
+            }
+        script = meta["correspondingSource"]["script"]
+        meta.update(override or {})
         with zipfile.ZipFile(path, "w") as archive:
             archive.writestr("model_meta.json", json.dumps(meta))
             archive.writestr("model_stateless_int8.onnx", weights)
             archive.writestr("tokenizer.json", "{}")
-            archive.writestr("MODEL_CARD.md", "tools/lm_training/train_multilang_lm.py " + "a"*40)
+            archive.writestr("MODEL_CARD.md", script + " " + "a"*40)
             archive.writestr("LICENSE", "GPL-3.0-only")
             if extra:
                 archive.writestr(extra, "unexpected")
@@ -86,6 +101,46 @@ class UpdateManifestsModelTest(unittest.TestCase):
             assets[0]["digest"] = "sha256:" + "1" * 64
             with self.assertRaisesRegex(ValueError, "digest mismatch"):
                 self.update("v3", assets)
+
+    def test_single_languages_coexist_with_the_eight_original_pairs(self):
+        for language in ("de", "es", "fr", "it", "nl", "pl", "pt", "ru"):
+            self.bundle(language)
+        pairs = {entry["id"]: entry for entry in self.update("v3")["items"]}
+        self.assertEqual(len(pairs), 8)
+        self.bundle_dir = self.root / "mono"
+        self.bundle_dir.mkdir()
+        for language in ("de", "en", "es", "fr", "it", "nl", "pl", "pt", "ru"):
+            self.bundle(language, mono=True)
+        result = self.update("v4")
+        installed = {item["id"]: item for item in result["items"]}
+        self.assertEqual(len(installed), 17)
+        for name, old in pairs.items():
+            self.assertEqual(installed[name], old)
+        for language in um.MONO_CORPORA:
+            self.assertEqual(installed[language]["languages"], [language])
+            self.assertEqual(installed[language]["url"], um.RELEASE_BASE + f"v4/plektra_lm_{language}.zip")
+        self.source.assert_any_call(um.DICT_REPOSITORY, "a" * 40, "tools/lm_training/train_refined_lm.py")
+        self.assertEqual(self.update("v4"), result)
+
+    def test_single_language_requires_a_matching_corpus_and_no_code_switching(self):
+        path, _ = self.bundle("de", mono=True)
+        with zipfile.ZipFile(path) as archive:
+            meta = json.loads(archive.read("model_meta.json"))
+        training = meta["training"]
+        extra_inputs = {**training["inputs"], "eng_sentences_detailed.tsv.bz2": "b" * 64}
+        for invalid in [{"inputs": extra_inputs}, {"inputs": {"links.tar.bz2": "b" * 64}},
+                        {"languages": ["de", "en"]}, {"codeswitch_ratio": 0.14},
+                        {"eval_exclusions": ["1" * 64]}, {"tokenizer_sha256": "0" * 64}]:
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "evidence"):
+                self.bundle("de", mono=True, override={"training": {**training, **invalid}})
+                self.update("v4")
+        for invalid in [{"languages": ["de", "en"]}, {"metrics": {}},
+                        {"correspondingSource": {**training["source"], "repository": um.APP_REPOSITORY}}]:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                self.bundle("de", mono=True, override=invalid)
+                self.update("v4")
+        self.inference.assert_not_called()
+        self.assertFalse(self.catalog.exists())
 
     def test_local_dir_model_manifest_generation_and_id_preservation(self):
         path, expected = self.bundle("fr")
@@ -209,7 +264,7 @@ class UpdateManifestsModelTest(unittest.TestCase):
                "script": "tools/lm_training/train_multilang_lm.py", "scriptSha256": "b" * 64,
                "moduleSha256": {"training_loop.py": "b" * 64}}
         self.bundle("fr", override={"correspondingSource": ref, "training": {"source": ref}})
-        self.source.side_effect = lambda revision, name: ("c" if name.endswith("/training_loop.py") else "b") * 64
+        self.source.side_effect = lambda repo, revision, name: ("c" if name.endswith("/training_loop.py") else "b") * 64
         with self.assertRaisesRegex(ValueError, "training module mismatch"):
             self.update("v3")
         self.source.side_effect = None
